@@ -306,6 +306,8 @@ picture{display:contents}
 .person h3{margin:0;font:600 1.25rem/1.25 var(--f-body)}
 .person .role{margin:0;font:500 .95rem/1.3 var(--f-body);color:var(--stamp)}
 .person p:last-child{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.55}
+.private-tour{border-top:1px solid var(--line);padding-top:2rem}
+.private-tour .btn{justify-self:start}
 .guests{margin:2rem 0 0;max-width:72ch;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--ink-soft)}
 
 .reviews h2,.faq h2{margin:0 0 1.75rem;font:400 clamp(1.5rem,3.6vw,2.4rem)/1.1 var(--f-display);letter-spacing:-.015em;text-wrap:balance}
@@ -758,6 +760,7 @@ def render_about(src, inline):
         team.append(f'<article class="person">{pic}<h3>{e(x["name"])}</h3>'
                     f'<p class="role">{e(x["role"])}</p><p>{e(x["bio"])}</p></article>')
     guests = f'\n    <p class="guests">{e(a["guests"])}</p>' if a.get("guests") else ""
+    private_tour = a["privateTour"]
     return f"""<section class="wrap about" id="about" aria-labelledby="about-title">
   <div class="about-head">
     <ul class="stats">{"".join(f'<li><b>{e(x["num"])}</b><span>{e(x["label"])}</span></li>' for x in a["stats"])}</ul>
@@ -771,6 +774,11 @@ def render_about(src, inline):
     <h3 class="sub">Команда</h3>
     <div class="team">{"".join(team)}</div>{guests}
   </div>
+  <section class="about-text private-tour" id="private-tour" aria-labelledby="private-tour-title">
+    <h2 id="private-tour-title">{e(private_tour["title"])}</h2>
+    <p>{e(private_tour["text"])}</p>
+    <a class="btn btn-primary" href="{tg(private_tour["message"])}" target="_blank" rel="noopener">{e(private_tour["button"])}</a>
+  </section>
 </section>"""
 
 
