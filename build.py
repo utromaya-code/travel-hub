@@ -63,6 +63,7 @@ CSS = r"""
 :root{
   --paper:#F7F4EE; --surface:#FFFDF8; --ink:#211D19; --ink-soft:#585048; --line:#D9D1C6;
   --stamp:#873B30; --stamp-wash:rgba(135,59,48,.08);
+  --aqua-splash:#85CED1; --on-aqua-splash:#133134;
   --night:#1A1B19; --on-night:#F7F4EE; --on-night-soft:rgba(255,250,241,.87);
   --on-photo:#FFFFFF; --scrim:rgba(6,10,12,.78); --chip-bg:rgba(255,255,255,.93);
   --fill:#873B30; --on-fill:#FFFFFF;
@@ -156,7 +157,7 @@ picture{display:contents}
 .tag{appearance:none;cursor:pointer;padding:.48rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);
   font:500 .9rem/1.2 var(--f-body);transition:border-color 150ms ease-out,background-color 150ms ease-out,color 150ms ease-out}
 .tag:hover{border-color:var(--ink)}
-.tag[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.tag[aria-pressed="true"]{background:var(--aqua-splash);border-color:var(--on-aqua-splash);color:var(--on-aqua-splash)}
 .season-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.5rem,3.4vw,3rem) clamp(1rem,2.4vw,2.25rem)}
 .season-list li{min-width:0}
 .season-list li[hidden],.season-list li.is-past{display:none}
@@ -250,7 +251,7 @@ picture{display:contents}
 .tier-state{font:500 .8rem/1 var(--f-body);color:var(--ink-soft)}
 .tier.is-sold .tier-price{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-soft);font-weight:500}
 .tier.is-now .tier-price{font-size:1.25rem;color:var(--ink)}
-.tier.is-now .tier-state{background:var(--fill);color:var(--on-fill);padding:.3rem .45rem;border-radius:3px}
+.tier.is-now .tier-state{background:var(--aqua-splash);color:var(--on-aqua-splash);padding:.3rem .45rem;border-radius:3px}
 .tier.is-next .tier-price{color:var(--ink-soft);font-weight:500}
 .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.2rem;border-radius:1px;
   font:600 1rem/1.2 var(--f-body);text-decoration:none;text-align:center;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
@@ -307,7 +308,7 @@ picture{display:contents}
 .person .role{margin:0;font:500 .95rem/1.3 var(--f-body);color:var(--stamp)}
 .person p:last-child{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.55}
 .private-tour{border-top:1px solid var(--line);padding-top:2rem}
-.private-tour .btn{justify-self:start}
+.private-tour .btn{justify-self:start;background:var(--aqua-splash);border-color:var(--on-aqua-splash);color:var(--on-aqua-splash)}
 .guests{margin:2rem 0 0;max-width:72ch;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--ink-soft)}
 
 .reviews h2,.faq h2{margin:0 0 1.75rem;font:400 clamp(1.5rem,3.6vw,2.4rem)/1.1 var(--f-display);letter-spacing:-.015em;text-wrap:balance}
