@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="https://shunyata-club.ru/">
-<title>Такой страницы нет · Клуб путешествий Шуньята · сезон 2026–2027</title>
+<title>Такой страницы нет · Шуньята | Авторские путешествия с практиками в горах и у моря в 2027 году</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -114,114 +114,63 @@ picture{display:contents}
 .nf{flex:1;width:100%;display:grid;align-content:center;padding-block:3rem 5rem}
 .nf .hero h1{font-size:clamp(2.5rem,6vw,5.8rem)}
 
-/* Каталог */
-.season{padding-block:clamp(3rem,6.8vw,6rem) 0}
-.season-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;margin-bottom:clamp(1.5rem,3vw,2.3rem)}
-.season h2{margin:0;font:400 clamp(2.65rem,4.9vw,4.8rem)/1.02 var(--f-display);letter-spacing:-.05em}
-.season-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-.tag{appearance:none;cursor:pointer;padding:.48rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);
-  font:500 .9rem/1.2 var(--f-body);transition:border-color 150ms ease-out,background-color 150ms ease-out,color 150ms ease-out}
-.tag:hover{border-color:var(--ink)}
-.tag[aria-pressed="true"]{background:var(--aqua-splash);border-color:var(--on-aqua-splash);color:var(--on-aqua-splash)}
-.season-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.5rem,3.4vw,3rem) clamp(1rem,2.4vw,2.25rem)}
-.season-list li{min-width:0}
-.season-list li[hidden],.season-list li.is-past{display:none}
-.season-list a{display:flex;flex-direction:column;height:100%;border-bottom:1px solid var(--line);text-decoration:none;padding-bottom:.85rem}
-.season-list h3{margin:.45rem 0 .15rem;font:400 clamp(1.85rem,3.1vw,3rem)/1.02 var(--f-display);letter-spacing:-.04em;overflow-wrap:anywhere}
-.season-list a:hover h3{color:var(--stamp)}
-.season-card-media{overflow:hidden;aspect-ratio:16/10;background:#D9D1C6}
-.season-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.season-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem .85rem;margin-top:.8rem}
-.se-dates{color:var(--ink-soft);font-size:.89rem;font-variant-numeric:tabular-nums}
-.se-price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.se-project{color:var(--ink-soft)}
-.season-card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin-top:auto;padding-top:.8rem;font-size:.88rem}
-.se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
-.season-list a:hover .se-action{text-decoration-color:currentColor}
-.se-what{font-weight:500;color:var(--stamp)}
-.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
-.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.season{padding-top:clamp(2rem,4vw,4rem)}
+.season h2{margin:0 0 .65em;font:400 clamp(1.86rem,4.55vw,4.35rem)/1.07 var(--f-display);letter-spacing:-.05em}
+.season-list{margin:0;padding:0;list-style:none;position:relative}
+.season-list li{border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.season-list li:first-child{border-top:1px solid var(--line)}
+.route-link{display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:clamp(.75rem,3.8vw,1.35rem);padding:.9rem 0;text-decoration:none;align-items:center}
+.tour-art{grid-column:1;grid-row:1/5;aspect-ratio:4/5;width:100%;max-height:160px;overflow:hidden;background:var(--line)}
+.tour-art img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%);display:block}
+.route-link h3{margin:.16em 0;font:400 clamp(1.58rem,3.4vw,2.25rem)/1.07 var(--f-display);letter-spacing:-.04em}
+.route-link:hover h3,.route-link:focus-visible h3{color:var(--stamp)}
+.offer-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem .4rem;color:var(--ink-soft);font:400 clamp(.79rem,1.35vw,.96rem)/1.35 var(--f-body);font-variant-numeric:tabular-nums}
+.offer-line strong{color:var(--stamp);white-space:nowrap;font-weight:600}
+.tour-brief{color:var(--ink-soft);font-size:clamp(.92rem,1.3vw,1.04rem);line-height:1.32;text-wrap:pretty}
+.tour-note{font-size:.84rem;line-height:1.32;color:var(--stamp);margin-top:.25rem}
+.tour-note:empty{display:none}
+.closed-note{margin-top:1.5rem;display:flex;align-items:baseline;gap:.4rem 1.65rem;flex-wrap:wrap}
+.closed-note h3{margin:0;font:400 clamp(1.38rem,2.1vw,1.75rem)/1.18 var(--f-display);letter-spacing:-.03em}
 .closed-note p{margin:0;color:var(--ink-soft)}
 .closed-note a{color:var(--stamp);text-underline-offset:.2em}
-.season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
-@media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){
-  .season-list{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .season-list li{grid-column:span 2}
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(-n+2),
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(n+6):nth-last-child(-n+2){grid-column:span 3}
+@media(min-width:940px){
+ .season-list{padding-left:52%}
+ .route-link{display:block;padding:1.05rem 0}
+ .tour-art{position:absolute;inset:0 auto 0 0;width:46%;height:100%;max-height:none;opacity:0;pointer-events:none;transition:opacity .32s ease}
+ .is-chosen .tour-art{opacity:1}
+ .route-link h3{margin:.13em 0}
+ .tour-note{display:block}
+ .tour-note:empty{display:none}
 }
-
-/* строка поездок: появляется, пока на экране главы */
-.tripnav{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);
-  transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
-.tripnav.is-on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
-.tripnav-in{display:flex;gap:1.5rem;height:var(--bar);overflow-x:auto;scrollbar-width:none}
-.tripnav-in::-webkit-scrollbar{display:none}
-.tripnav a{display:flex;align-items:center;gap:.45rem;flex-shrink:0;padding-top:2px;border-bottom:2px solid transparent;
-  text-decoration:none;font:600 .9rem/1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
-.tripnav small{font:400 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tripnav a:hover{color:var(--ink)}
-.tripnav a[aria-current]{color:var(--stamp);border-bottom-color:var(--stamp)}
-.tripnav a.is-past{opacity:.55}
-.tripnav a:focus-visible{outline-offset:-2px}
-
-/* поездки: фото на всю ширину экрана, текст по сетке страницы */
-.trips{display:grid;gap:clamp(4.5rem,10vw,8rem);padding-block:clamp(3.5rem,8vw,6.5rem)}
-.trip{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
-.trip-photo{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;color:var(--on-photo);text-decoration:none;background:#34332E;max-width:100rem;margin-inline:auto;width:100%}
-@media (min-width:600px){.trip-photo{aspect-ratio:auto;height:clamp(22rem,52vw,39rem)}}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
-.trip-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--scrim) 0%,rgba(6,10,12,.45) 30%,rgba(6,10,12,0) 58%)}
-.cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--edge) clamp(1.5rem,4.5vw,3.5rem);display:grid;gap:.55rem}
-.kicker{font:500 1rem/1.3 var(--f-body);opacity:.9}
-.trip h2{margin:0;font:400 clamp(2.7rem,8.1vw,8rem)/.96 var(--f-display);letter-spacing:-.06em;overflow-wrap:anywhere}
-.project{font:500 clamp(1.05rem,2vw,1.4rem)/1.3 var(--f-body)}
-/* даты слева, флажки справа: в одной строке, поэтому не наезжают друг на друга на любой ширине */
-.badges{position:absolute;z-index:1;top:clamp(1rem,3vw,2rem);left:var(--edge);right:var(--edge);
-  display:flex;justify-content:space-between;align-items:flex-start;gap:.9rem}
-.stamp{flex:0 1 auto;min-width:0;background:var(--chip-bg);color:#342A24;padding:.45rem .6rem;font:500 .83rem/1.15 var(--f-body);font-variant-numeric:tabular-nums}
-.chips{flex:0 1 auto;min-width:0;display:grid;gap:.35rem;justify-items:end}
-.flag,.status{padding:.4rem .6rem;font:500 .85rem/1.2 var(--f-body);text-align:right}
-.flag{background:var(--fill);color:var(--on-fill)}
-.flag.is-last{font-weight:600}
-.status{background:var(--chip-bg);color:#111A1C}
-
-/* под фото: маршрут на всю ширину, ниже описание и правая колонка начинаются на одной линии */
-.trip-body{display:grid;gap:1.75rem;padding-top:clamp(1.5rem,3.5vw,2.5rem)}
-@media (min-width:880px){.trip-body{grid-template-columns:minmax(0,1fr) 23rem;column-gap:clamp(2rem,5vw,4.5rem)}.route{grid-column:1/-1}}
-.trip-main{min-width:0;display:grid;gap:1rem;align-content:start}
-.route{margin:0 0 -.75rem;font:500 .82rem/1.5 var(--f-mono);color:var(--stamp);letter-spacing:.02em}
-.trip-text{margin:0;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.62;max-width:60ch}
-.facts{margin:0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.55rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.facts dt{font:400 .95rem/1.6 var(--f-body);color:var(--ink-soft)}
-.facts dd{margin:0;font-variant-numeric:tabular-nums}
-
-/* правая колонка: места, цена, действия */
-.aside{display:grid;gap:.7rem;align-content:start;min-width:0}
-.aside-label{margin:0;font:400 .95rem/1.4 var(--f-body);color:var(--ink-soft)}
-.seats{display:grid;gap:.45rem;padding:.9rem 1rem;border-radius:4px;background:var(--stamp-wash)}
-.seats strong{font:600 1.05rem/1.3 var(--f-body);color:var(--stamp)}
-.seats-note{font-size:.92rem;color:var(--ink-soft)}
-/* последнее место: сплошной акцентный блок, самый заметный элемент колонки */
-.seats.is-last{background:var(--fill);color:var(--on-fill)}
-.seats.is-last strong{font-size:1.45rem;line-height:1.15;color:var(--on-fill)}
-.seats.is-last .seats-note{color:var(--on-fill);opacity:.85}
-.seats.is-last .dot{background:var(--on-fill);opacity:.3}
-.seats.is-last .dot.free{background:var(--on-fill);opacity:1}
-.dots{display:flex;flex-wrap:wrap;gap:5px}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--ink-soft);opacity:.28}
-.dot.free{background:var(--stamp);opacity:1}
-.ladder{margin:0;padding:0;list-style:none;display:grid}
-.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.tier:first-child{border-top:1px solid var(--line)}
-.tier-price{font:600 1.05rem/1.3 var(--f-body)}
-.tier-label{font-size:.9rem;color:var(--ink-soft)}
-.tier-state{font:500 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tier.is-sold .tier-price{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-soft);font-weight:500}
-.tier.is-now .tier-price{font-size:1.25rem;color:var(--ink)}
-.tier.is-now .tier-state{background:var(--aqua-splash);color:var(--on-aqua-splash);padding:.3rem .45rem;border-radius:3px}
-.tier.is-next .tier-price{color:var(--ink-soft);font-weight:500}
+@media(min-width:960px) and (prefers-reduced-motion:no-preference){
+ .feature img{transform:translateY(var(--shift,0px)) scale(1.12)}
+}
+@media(max-width:365px){.top .top-contact{display:none}.feature .hero .btn{padding-inline:.72rem}}
+body .about{padding-block:3.2rem 1.2rem;gap:1.55rem}
+body .about-head{display:block}
+body .about-text p{max-width:62ch}
+.optional>summary,.person summary,.more-photos summary{cursor:pointer;line-height:1.4;padding:.85rem 0;text-underline-offset:.2em}
+.optional>summary:hover,.person summary:hover,.more-photos summary:hover{text-decoration:underline}
+.person summary{font-size:.89rem;color:var(--ink-soft);padding:.45rem 0}
+.optional>summary{border-top:1px solid var(--line);font-size:1.04rem}
+.optional .meaning,.optional .principles{padding:1.25rem 0 2rem}
+.optional h2{display:none}
+.optional .principles ol{grid-column:1/-1}
+.optional .private-tour{border:0;padding:1rem 0}
+body .gallery{margin-top:2rem;padding-block:2.6rem}
+body .gallery .moments{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,1.1vw,1rem)}
+body .gallery .moments figure{grid-column:auto;margin:0}
+body .gallery .moments img{aspect-ratio:4/5;object-fit:cover}
+body .gallery h2{margin-bottom:1.5rem}
+@media(max-width:719px){
+ body .team{grid-template-columns:1fr;gap:1.25rem}
+ body .person{grid-template-columns:26% 1fr;gap:.25rem 1rem}
+ body .person img{grid-row:1/4;grid-column:1;margin:0}body .person details{grid-column:2}body .person p[open]{margin-top:.25rem}
+ body .person h3{font-size:1.1rem}
+ body .person .role{font-size:.9rem}
+ body .gallery .moments{grid-template-columns:1fr 1fr}
+ body .gallery .moments img{aspect-ratio:1.2}
+}
 .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.2rem;border-radius:1px;
   font:600 1rem/1.2 var(--f-body);text-decoration:none;text-align:center;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .btn:active{transform:translateY(1px)}
@@ -229,15 +178,9 @@ picture{display:contents}
 .btn-primary:hover{filter:brightness(1.08)}
 .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.aside .btn-primary{margin-top:.35rem}
-.trip-contacts{display:grid;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.trip-contacts p{margin:0;color:var(--ink-soft);line-height:1.5}
-.trip-contacts a{font-weight:600;text-underline-offset:.2em}
-.micro{margin:0;font-size:.82rem;line-height:1.45;color:var(--ink-soft);text-align:center}
-.more{justify-self:center;margin-top:.35rem;font:500 .95rem/1.4 var(--f-body);color:var(--ink);text-align:center;
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--line);
-  transition:color .3s var(--ease),text-decoration-color .3s var(--ease)}
-.more:hover{color:var(--stamp);text-decoration-color:var(--stamp)}
+@media(prefers-reduced-motion:reduce){.tour-art{transition:none}}
+body .hero .btn:hover{color:#211D19}
+@media(max-width:600px){.season{padding-top:1.75rem} .route-link{padding:.69rem 0}.tour-note{margin-top:.1rem;font-size:.81rem}.tour-art{aspect-ratio:1/1.26}}
 
 /* как это было: снимки прошлых поездок, одна серия */
 .gallery{background:var(--night);color:var(--on-night);padding-block:clamp(4rem,9vw,7rem)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Клуб путешествий Шуньята · сезон 2026–2027</title>
+<title>Шуньята | Авторские путешествия с практиками в горах и у моря в 2027 году</title>
 <meta name="description" content="Авторские путешествия с практиками в небольших группах. Камбоджа, ретрит на Ко Ронге, Китай, трек к Канченджанге в Непале и кора вокруг Кайласа в Тибете. Даты и цены на 2027 год.">
 <link rel="canonical" href="https://shunyata-club.ru/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -14,13 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://shunyata-club.ru/">
-<meta property="og:title" content="Клуб путешествий Шуньята · сезон 2026–2027">
+<meta property="og:title" content="Шуньята | Авторские путешествия с практиками в горах и у моря в 2027 году">
 <meta property="og:description" content="Авторские путешествия с практиками в небольших группах. Камбоджа, ретрит на Ко Ронге, Китай, трек к Канченджанге в Непале и кора вокруг Кайласа в Тибете. Даты и цены на 2027 год.">
 <meta property="og:image" content="https://shunyata-club.ru/img/og.jpg?v=a2938961">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Снежные Гималаи и название клуба путешествий «Шуньята»">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://shunyata-club.ru/#club", "name": "Клуб путешествий «Шуньята»", "url": "https://shunyata-club.ru/", "logo": "https://shunyata-club.ru/apple-touch-icon.png"}, {"@type": "ItemList", "name": "Куда едем в 2027 году", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Камбоджа · Дорога на юг", "url": "https://cambodiamoto.ru/"}, {"@type": "ListItem", "position": 2, "name": "Ко Ронг · Ретрит на острове", "url": "https://cambodiamoto.ru/retreat/"}, {"@type": "ListItem", "position": 3, "name": "Китай · Путь в Шангри-Ла", "url": "https://shangrila-trip.ru/"}, {"@type": "ListItem", "position": 4, "name": "Непал · Пять сокровищ снегов", "url": "https://kanchenjunga.ru/"}, {"@type": "ListItem", "position": 5, "name": "Тибет · Путь к Кайласу", "url": "https://tibet2027.ru/"}]}]}</script>
+<script defer src="/club-v1.js" data-trip="club"></script>
 <link rel="preload" href="fonts/noto-serif-display.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Noto Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-serif-display.woff) format("woff")}
@@ -127,114 +129,63 @@ picture{display:contents}
 .nf{flex:1;width:100%;display:grid;align-content:center;padding-block:3rem 5rem}
 .nf .hero h1{font-size:clamp(2.5rem,6vw,5.8rem)}
 
-/* Каталог */
-.season{padding-block:clamp(3rem,6.8vw,6rem) 0}
-.season-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;margin-bottom:clamp(1.5rem,3vw,2.3rem)}
-.season h2{margin:0;font:400 clamp(2.65rem,4.9vw,4.8rem)/1.02 var(--f-display);letter-spacing:-.05em}
-.season-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-.tag{appearance:none;cursor:pointer;padding:.48rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);
-  font:500 .9rem/1.2 var(--f-body);transition:border-color 150ms ease-out,background-color 150ms ease-out,color 150ms ease-out}
-.tag:hover{border-color:var(--ink)}
-.tag[aria-pressed="true"]{background:var(--aqua-splash);border-color:var(--on-aqua-splash);color:var(--on-aqua-splash)}
-.season-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.5rem,3.4vw,3rem) clamp(1rem,2.4vw,2.25rem)}
-.season-list li{min-width:0}
-.season-list li[hidden],.season-list li.is-past{display:none}
-.season-list a{display:flex;flex-direction:column;height:100%;border-bottom:1px solid var(--line);text-decoration:none;padding-bottom:.85rem}
-.season-list h3{margin:.45rem 0 .15rem;font:400 clamp(1.85rem,3.1vw,3rem)/1.02 var(--f-display);letter-spacing:-.04em;overflow-wrap:anywhere}
-.season-list a:hover h3{color:var(--stamp)}
-.season-card-media{overflow:hidden;aspect-ratio:16/10;background:#D9D1C6}
-.season-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.season-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem .85rem;margin-top:.8rem}
-.se-dates{color:var(--ink-soft);font-size:.89rem;font-variant-numeric:tabular-nums}
-.se-price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.se-project{color:var(--ink-soft)}
-.season-card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin-top:auto;padding-top:.8rem;font-size:.88rem}
-.se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
-.season-list a:hover .se-action{text-decoration-color:currentColor}
-.se-what{font-weight:500;color:var(--stamp)}
-.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
-.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.season{padding-top:clamp(2rem,4vw,4rem)}
+.season h2{margin:0 0 .65em;font:400 clamp(1.86rem,4.55vw,4.35rem)/1.07 var(--f-display);letter-spacing:-.05em}
+.season-list{margin:0;padding:0;list-style:none;position:relative}
+.season-list li{border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.season-list li:first-child{border-top:1px solid var(--line)}
+.route-link{display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:clamp(.75rem,3.8vw,1.35rem);padding:.9rem 0;text-decoration:none;align-items:center}
+.tour-art{grid-column:1;grid-row:1/5;aspect-ratio:4/5;width:100%;max-height:160px;overflow:hidden;background:var(--line)}
+.tour-art img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%);display:block}
+.route-link h3{margin:.16em 0;font:400 clamp(1.58rem,3.4vw,2.25rem)/1.07 var(--f-display);letter-spacing:-.04em}
+.route-link:hover h3,.route-link:focus-visible h3{color:var(--stamp)}
+.offer-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem .4rem;color:var(--ink-soft);font:400 clamp(.79rem,1.35vw,.96rem)/1.35 var(--f-body);font-variant-numeric:tabular-nums}
+.offer-line strong{color:var(--stamp);white-space:nowrap;font-weight:600}
+.tour-brief{color:var(--ink-soft);font-size:clamp(.92rem,1.3vw,1.04rem);line-height:1.32;text-wrap:pretty}
+.tour-note{font-size:.84rem;line-height:1.32;color:var(--stamp);margin-top:.25rem}
+.tour-note:empty{display:none}
+.closed-note{margin-top:1.5rem;display:flex;align-items:baseline;gap:.4rem 1.65rem;flex-wrap:wrap}
+.closed-note h3{margin:0;font:400 clamp(1.38rem,2.1vw,1.75rem)/1.18 var(--f-display);letter-spacing:-.03em}
 .closed-note p{margin:0;color:var(--ink-soft)}
 .closed-note a{color:var(--stamp);text-underline-offset:.2em}
-.season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
-@media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){
-  .season-list{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .season-list li{grid-column:span 2}
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(-n+2),
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(n+6):nth-last-child(-n+2){grid-column:span 3}
+@media(min-width:940px){
+ .season-list{padding-left:52%}
+ .route-link{display:block;padding:1.05rem 0}
+ .tour-art{position:absolute;inset:0 auto 0 0;width:46%;height:100%;max-height:none;opacity:0;pointer-events:none;transition:opacity .32s ease}
+ .is-chosen .tour-art{opacity:1}
+ .route-link h3{margin:.13em 0}
+ .tour-note{display:block}
+ .tour-note:empty{display:none}
 }
-
-/* строка поездок: появляется, пока на экране главы */
-.tripnav{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);
-  transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
-.tripnav.is-on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
-.tripnav-in{display:flex;gap:1.5rem;height:var(--bar);overflow-x:auto;scrollbar-width:none}
-.tripnav-in::-webkit-scrollbar{display:none}
-.tripnav a{display:flex;align-items:center;gap:.45rem;flex-shrink:0;padding-top:2px;border-bottom:2px solid transparent;
-  text-decoration:none;font:600 .9rem/1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
-.tripnav small{font:400 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tripnav a:hover{color:var(--ink)}
-.tripnav a[aria-current]{color:var(--stamp);border-bottom-color:var(--stamp)}
-.tripnav a.is-past{opacity:.55}
-.tripnav a:focus-visible{outline-offset:-2px}
-
-/* поездки: фото на всю ширину экрана, текст по сетке страницы */
-.trips{display:grid;gap:clamp(4.5rem,10vw,8rem);padding-block:clamp(3.5rem,8vw,6.5rem)}
-.trip{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
-.trip-photo{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;color:var(--on-photo);text-decoration:none;background:#34332E;max-width:100rem;margin-inline:auto;width:100%}
-@media (min-width:600px){.trip-photo{aspect-ratio:auto;height:clamp(22rem,52vw,39rem)}}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
-.trip-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--scrim) 0%,rgba(6,10,12,.45) 30%,rgba(6,10,12,0) 58%)}
-.cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--edge) clamp(1.5rem,4.5vw,3.5rem);display:grid;gap:.55rem}
-.kicker{font:500 1rem/1.3 var(--f-body);opacity:.9}
-.trip h2{margin:0;font:400 clamp(2.7rem,8.1vw,8rem)/.96 var(--f-display);letter-spacing:-.06em;overflow-wrap:anywhere}
-.project{font:500 clamp(1.05rem,2vw,1.4rem)/1.3 var(--f-body)}
-/* даты слева, флажки справа: в одной строке, поэтому не наезжают друг на друга на любой ширине */
-.badges{position:absolute;z-index:1;top:clamp(1rem,3vw,2rem);left:var(--edge);right:var(--edge);
-  display:flex;justify-content:space-between;align-items:flex-start;gap:.9rem}
-.stamp{flex:0 1 auto;min-width:0;background:var(--chip-bg);color:#342A24;padding:.45rem .6rem;font:500 .83rem/1.15 var(--f-body);font-variant-numeric:tabular-nums}
-.chips{flex:0 1 auto;min-width:0;display:grid;gap:.35rem;justify-items:end}
-.flag,.status{padding:.4rem .6rem;font:500 .85rem/1.2 var(--f-body);text-align:right}
-.flag{background:var(--fill);color:var(--on-fill)}
-.flag.is-last{font-weight:600}
-.status{background:var(--chip-bg);color:#111A1C}
-
-/* под фото: маршрут на всю ширину, ниже описание и правая колонка начинаются на одной линии */
-.trip-body{display:grid;gap:1.75rem;padding-top:clamp(1.5rem,3.5vw,2.5rem)}
-@media (min-width:880px){.trip-body{grid-template-columns:minmax(0,1fr) 23rem;column-gap:clamp(2rem,5vw,4.5rem)}.route{grid-column:1/-1}}
-.trip-main{min-width:0;display:grid;gap:1rem;align-content:start}
-.route{margin:0 0 -.75rem;font:500 .82rem/1.5 var(--f-mono);color:var(--stamp);letter-spacing:.02em}
-.trip-text{margin:0;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.62;max-width:60ch}
-.facts{margin:0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.55rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.facts dt{font:400 .95rem/1.6 var(--f-body);color:var(--ink-soft)}
-.facts dd{margin:0;font-variant-numeric:tabular-nums}
-
-/* правая колонка: места, цена, действия */
-.aside{display:grid;gap:.7rem;align-content:start;min-width:0}
-.aside-label{margin:0;font:400 .95rem/1.4 var(--f-body);color:var(--ink-soft)}
-.seats{display:grid;gap:.45rem;padding:.9rem 1rem;border-radius:4px;background:var(--stamp-wash)}
-.seats strong{font:600 1.05rem/1.3 var(--f-body);color:var(--stamp)}
-.seats-note{font-size:.92rem;color:var(--ink-soft)}
-/* последнее место: сплошной акцентный блок, самый заметный элемент колонки */
-.seats.is-last{background:var(--fill);color:var(--on-fill)}
-.seats.is-last strong{font-size:1.45rem;line-height:1.15;color:var(--on-fill)}
-.seats.is-last .seats-note{color:var(--on-fill);opacity:.85}
-.seats.is-last .dot{background:var(--on-fill);opacity:.3}
-.seats.is-last .dot.free{background:var(--on-fill);opacity:1}
-.dots{display:flex;flex-wrap:wrap;gap:5px}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--ink-soft);opacity:.28}
-.dot.free{background:var(--stamp);opacity:1}
-.ladder{margin:0;padding:0;list-style:none;display:grid}
-.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.tier:first-child{border-top:1px solid var(--line)}
-.tier-price{font:600 1.05rem/1.3 var(--f-body)}
-.tier-label{font-size:.9rem;color:var(--ink-soft)}
-.tier-state{font:500 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tier.is-sold .tier-price{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-soft);font-weight:500}
-.tier.is-now .tier-price{font-size:1.25rem;color:var(--ink)}
-.tier.is-now .tier-state{background:var(--aqua-splash);color:var(--on-aqua-splash);padding:.3rem .45rem;border-radius:3px}
-.tier.is-next .tier-price{color:var(--ink-soft);font-weight:500}
+@media(min-width:960px) and (prefers-reduced-motion:no-preference){
+ .feature img{transform:translateY(var(--shift,0px)) scale(1.12)}
+}
+@media(max-width:365px){.top .top-contact{display:none}.feature .hero .btn{padding-inline:.72rem}}
+body .about{padding-block:3.2rem 1.2rem;gap:1.55rem}
+body .about-head{display:block}
+body .about-text p{max-width:62ch}
+.optional>summary,.person summary,.more-photos summary{cursor:pointer;line-height:1.4;padding:.85rem 0;text-underline-offset:.2em}
+.optional>summary:hover,.person summary:hover,.more-photos summary:hover{text-decoration:underline}
+.person summary{font-size:.89rem;color:var(--ink-soft);padding:.45rem 0}
+.optional>summary{border-top:1px solid var(--line);font-size:1.04rem}
+.optional .meaning,.optional .principles{padding:1.25rem 0 2rem}
+.optional h2{display:none}
+.optional .principles ol{grid-column:1/-1}
+.optional .private-tour{border:0;padding:1rem 0}
+body .gallery{margin-top:2rem;padding-block:2.6rem}
+body .gallery .moments{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,1.1vw,1rem)}
+body .gallery .moments figure{grid-column:auto;margin:0}
+body .gallery .moments img{aspect-ratio:4/5;object-fit:cover}
+body .gallery h2{margin-bottom:1.5rem}
+@media(max-width:719px){
+ body .team{grid-template-columns:1fr;gap:1.25rem}
+ body .person{grid-template-columns:26% 1fr;gap:.25rem 1rem}
+ body .person img{grid-row:1/4;grid-column:1;margin:0}body .person details{grid-column:2}body .person p[open]{margin-top:.25rem}
+ body .person h3{font-size:1.1rem}
+ body .person .role{font-size:.9rem}
+ body .gallery .moments{grid-template-columns:1fr 1fr}
+ body .gallery .moments img{aspect-ratio:1.2}
+}
 .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.2rem;border-radius:1px;
   font:600 1rem/1.2 var(--f-body);text-decoration:none;text-align:center;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .btn:active{transform:translateY(1px)}
@@ -242,15 +193,9 @@ picture{display:contents}
 .btn-primary:hover{filter:brightness(1.08)}
 .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.aside .btn-primary{margin-top:.35rem}
-.trip-contacts{display:grid;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.trip-contacts p{margin:0;color:var(--ink-soft);line-height:1.5}
-.trip-contacts a{font-weight:600;text-underline-offset:.2em}
-.micro{margin:0;font-size:.82rem;line-height:1.45;color:var(--ink-soft);text-align:center}
-.more{justify-self:center;margin-top:.35rem;font:500 .95rem/1.4 var(--f-body);color:var(--ink);text-align:center;
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--line);
-  transition:color .3s var(--ease),text-decoration-color .3s var(--ease)}
-.more:hover{color:var(--stamp);text-decoration-color:var(--stamp)}
+@media(prefers-reduced-motion:reduce){.tour-art{transition:none}}
+body .hero .btn:hover{color:#211D19}
+@media(max-width:600px){.season{padding-top:1.75rem} .route-link{padding:.69rem 0}.tour-note{margin-top:.1rem;font-size:.81rem}.tour-art{aspect-ratio:1/1.26}}
 
 /* как это было: снимки прошлых поездок, одна серия */
 .gallery{background:var(--night);color:var(--on-night);padding-block:clamp(4rem,9vw,7rem)}
@@ -414,244 +359,90 @@ footer a{color:var(--ink-soft)}
   <div class="feature">
     <picture><source media="(max-width:699px)" srcset="img/himalaya-gokyo-cover-portrait-640.webp 640w, img/himalaya-gokyo-cover-portrait-960.webp 960w" sizes="calc(100vw - 24px)" type="image/webp"><source srcset="img/himalaya-gokyo-cover-960.webp 960w, img/himalaya-gokyo-cover-1600.webp 1600w" sizes="(max-width:1690px) 95vw, 1600px" type="image/webp"><img src="img/himalaya-gokyo.jpg" alt="Заснеженные вершины над бирюзовым озером Гокио в Непале" width="1600" height="900" fetchpriority="high" loading="eager"></picture>
     <header class="hero">
-      <p class="eyebrow">Сезон 2026–2027</p>
       <h1><span class="ln">Путешествия</span> <span class="ln">в глубину</span></h1>
-      <p class="lead">Путешествуем небольшими группами. Идём к Канченджанге в Непале, проходим кору вокруг Кайласа и занимаемся йогой у моря в Камбодже.</p>
+      <p class="lead">Идём к Канченджанге, встречаем утро в монастыре в Китае, занимаемся йогой у моря в Камбодже. Ездим небольшими группами.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#season">Посмотреть поездки</a>
-        <a class="hero-consult" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Спросить Андрея</a>
+        <a class="btn btn-primary" href="#season">Выбрать путешествие</a>
+        <a class="hero-consult" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Обсудить с Андреем</a>
       </div>
     </header>
     <p class="cover-caption">Озеро Гокио, Гималаи</p>
   </div>
 </div>
 
+<main id="trips">
 <section class="wrap season" id="season" aria-labelledby="season-title">
-  <div class="season-head">
-    <h2 id="season-title">Поездки сезона</h2>
-    <div class="season-filter" role="group" aria-label="Что вам интересно"><button type="button" class="tag" data-mood="mountains" aria-pressed="false">горы</button><button type="button" class="tag" data-mood="sea" aria-pressed="false">море</button><button type="button" class="tag" data-mood="practice" aria-pressed="false">йога и практики</button><button type="button" class="tag" data-mood="culture" aria-pressed="false">храмы и культура</button><button type="button" class="tag" data-mood="moto" aria-pressed="false">мотоциклы</button></div>
-  </div>
-  <ul class="season-list" aria-live="polite"><li data-moods="moto culture">
-  <a href="#cambodia">
-    <div class="season-card-media t-cambodia"><picture><source srcset="img/cambodia-card-480.webp 480w, img/cambodia-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/cambodia.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">26 февраля – 8 марта 2027</span><span class="se-price">от 2 000 €</span></div>
-    <h3>Камбоджа</h3>
-    <span class="se-project">Дорога на юг</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span><span class="se-what">Осталось 5 мест</span></span>
-  </a>
-</li><li data-moods="sea practice">
-  <a href="#kohrong">
-    <div class="season-card-media t-kohrong"><picture><source srcset="img/kohrong-card-480.webp 480w, img/kohrong-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/kohrong.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">8–15 марта 2027</span><span class="se-price">1 000 €</span></div>
-    <h3>Ко Ронг</h3>
-    <span class="se-project">Ретрит на острове</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span></span>
-  </a>
-</li><li data-moods="culture mountains">
-  <a href="#china">
-    <div class="season-card-media t-china"><picture><source srcset="img/china-card-480.webp 480w, img/china-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/china.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">23 марта – 2 апреля 2027</span><span class="se-price">2 200 €</span></div>
-    <h3>Китай</h3>
-    <span class="se-project">Путь в Шангри-Ла</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span></span>
-  </a>
-</li><li data-moods="mountains">
-  <a href="#kanchenjunga">
-    <div class="season-card-media t-kanchenjunga"><picture><source srcset="img/kanchenjunga-card-480.webp 480w, img/kanchenjunga-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/kanchenjunga.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">5–20 апреля 2027</span><span class="se-price">2 200 €</span></div>
-    <h3>Канченджанга</h3>
-    <span class="se-project">Пять сокровищ снегов</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span><span class="se-what">1 место по ранней цене</span></span>
-  </a>
-</li><li data-moods="mountains culture practice">
-  <a href="#tibet">
-    <div class="season-card-media t-tibet"><picture><source srcset="img/tibet-card-480.webp 480w, img/tibet-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/tibet.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">12–29 августа 2027</span><span class="se-price">4 100 €</span></div>
-    <h3>Тибет</h3>
-    <span class="se-project">Путь к Кайласу</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span><span class="se-what">2 места по 4 100 €</span></span>
-  </a>
-</li></ul>
-  <p class="season-empty" role="status" hidden>По этому направлению пока нет поездок.</p>
-  <aside class="closed-note" id="patagonia"><h3>Патагония в январе</h3><p>Группа набрана, мест нет. Фотоотчёты из поездки опубликуем в соцсетях клуба.</p></aside>
-</section>
+      <h2 id="season-title">Куда едем в 2027 году</h2>
+      <ul class="season-list"><li id="cambodia" class="t-cambodia"><a class="route-link is-chosen" href="https://cambodiamoto.ru/">
+          <span class="tour-art"><picture><source srcset="img/cambodia-card-480.webp 480w, img/cambodia-card-960.webp 960w" sizes="(max-width:939px) 140px, 560px" type="image/webp"><img src="img/cambodia.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></span>
+          <span class="offer-line"><span>26 февраля – 8 марта</span><strong data-price>от 2 000 €</strong></span>
+          <h3>Камбоджа</h3>
+          <span class="tour-brief">От Ангкора до моря на байке или в микроавтобусе</span>
+          <span class="tour-note" data-availability>Осталось 5 мест</span>
+        </a></li><li id="kohrong" class="t-kohrong"><a class="route-link" href="https://cambodiamoto.ru/retreat/">
+          <span class="tour-art"><picture><source srcset="img/kohrong-card-480.webp 480w, img/kohrong-card-960.webp 960w" sizes="(max-width:939px) 140px, 560px" type="image/webp"><img src="img/kohrong.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></span>
+          <span class="offer-line"><span>8–15 марта</span><strong data-price>1 000 €</strong></span>
+          <h3>Ко Ронг</h3>
+          <span class="tour-brief">Йога и цигун у моря. Можно приехать только на ретрит</span>
+          <span class="tour-note" data-availability></span>
+        </a></li><li id="china" class="t-china"><a class="route-link" href="https://shangrila-trip.ru/">
+          <span class="tour-art"><picture><source srcset="img/china-card-480.webp 480w, img/china-card-960.webp 960w" sizes="(max-width:939px) 140px, 560px" type="image/webp"><img src="img/china.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></span>
+          <span class="offer-line"><span>23 марта – 2 апреля</span><strong data-price>от 2 200 €</strong></span>
+          <h3>Китай</h3>
+          <span class="tour-brief">Винчун в Фошане и монастыри Шангри-Ла</span>
+          <span class="tour-note" data-availability></span>
+        </a></li><li id="kanchenjunga" class="t-kanchenjunga"><a class="route-link" href="https://kanchenjunga.ru/">
+          <span class="tour-art"><picture><source srcset="img/kanchenjunga-card-480.webp 480w, img/kanchenjunga-card-960.webp 960w" sizes="(max-width:939px) 140px, 560px" type="image/webp"><img src="img/kanchenjunga.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></span>
+          <span class="offer-line"><span>5–20 апреля</span><strong data-price>от 2 200 €</strong></span>
+          <h3>Непал</h3>
+          <span class="tour-brief">Трек к Канченджанге с цигуном. Пешком по 4–9 часов в день</span>
+          <span class="tour-note" data-availability>1 место по ранней цене</span>
+        </a></li><li id="tibet" class="t-tibet"><a class="route-link" href="https://tibet2027.ru/">
+          <span class="tour-art"><picture><source srcset="img/tibet-card-480.webp 480w, img/tibet-card-960.webp 960w" sizes="(max-width:939px) 140px, 560px" type="image/webp"><img src="img/tibet.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></span>
+          <span class="offer-line"><span>12–29 августа</span><strong data-price>от 4 100 €</strong></span>
+          <h3>Тибет</h3>
+          <span class="tour-brief">Кора вокруг Кайласа. Три дня пешком, перевал около 5 600 м</span>
+          <span class="tour-note" data-availability>1 место по 4 100 €</span>
+        </a></li></ul>
+      <aside class="closed-note" id="patagonia"><h3>Патагония в январе</h3><p>Группа набрана, мест нет. Фотоотчёты из поездки опубликуем в соцсетях клуба.</p></aside>
+    </section>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div class="about-head">
 
-<section class="wrap meaning" id="shunyata" aria-labelledby="meaning-title">
+    <div class="about-text">
+      <h2 id="about-title">С кем едем</h2>
+      <p>С 2009 года мы организовали больше 50 путешествий. Сами выбираем маршрут, договариваемся с местными гидами и едем вместе с группой.</p>
+
+    </div>
+  </div>
+  <div>
+    
+    <div class="team"><article class="person"><picture><source srcset="img/team-andrey-400.webp 400w, img/team-andrey-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-andrey.jpg" alt="Андрей Баранов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Андрей Баранов</h3><p class="role">Основатель клуба и организатор путешествий</p><details><summary>Подробнее</summary><p>Андрей организует туры с 2009 года. За это время он собрал и провёл больше 50 путешествий по всему миру. Сам продумывает маршрут, договаривается с местными гидами и едет вместе с группой. С ним можно заранее обсудить всё, от перелёта до того, сколько сил потребует маршрут. Сооснователь проекта «Вселенная нейрохакинга», проводит Йогафест на Ладоге.</p></details></article><article class="person"><picture><source srcset="img/team-ilya-400.webp 400w, img/team-ilya-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-ilya.jpg" alt="Илья Баринов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Илья Баринов</h3><p class="role">Йога, тайцзи и восстановление</p><details><summary>Подробнее</summary><p>Илья — трёхкратный чемпион Европы по тайцзи-цюань, реабилитолог, кинезиолог и ведущий инструктор курса по йоге. Больше 20 лет занимается телесными и восточными практиками. Мы с ним провели много совместных путешествий. В поездках Илья ведёт занятия и помогает подобрать нагрузку с учётом подготовки и самочувствия.</p></details></article><article class="person"><picture><source srcset="img/team-leonid-400.webp 400w, img/team-leonid-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-leonid.jpg" alt="Леонид Кутузов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Леонид Кутузов</h3><p class="role">Горные маршруты и медитация</p><details><summary>Подробнее</summary><p>Леонид — президент Федерации йоги Санкт-Петербурга и основатель проекта «Вселенная нейрохакинга». Путешествует больше 20 лет, ходит в горы и поднимается на шести- и семитысячники. Практикует йогу с 1998 года, преподаёт с 2000-го. Больше 15 лет проводит выездные ретриты. В поездках ведёт медитации и дыхательные практики и рассказывает, как они влияют на мозг.</p></details></article></div>
+  </div>
+  <details class="optional" id="custom"><summary>Организовать поездку для своей компании</summary><section class="about-text private-tour" id="private-tour" aria-labelledby="private-tour-title">
+    <h2 id="private-tour-title">Индивидуальный тур</h2>
+    <p>Если хотите поехать вдвоём, семьёй или своей компанией, соберём маршрут под ваши даты, интересы и темп. Расскажите Андрею, куда хочется поехать, кто будет с вами и сколько времени есть на путешествие.</p>
+    <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D1%83%D1%80.%20%D0%9D%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%3A%20%E2%80%A6%20%D0%94%D0%B0%D1%82%D1%8B%3A%20%E2%80%A6%20%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D0%B0%D1%81%3A%20%E2%80%A6" target="_blank" rel="noopener">Обсудить тур с Андреем</a>
+  </section></details>
+</section>
+<details class="optional wrap"><summary>Почему «Шуньята»</summary><section class="wrap meaning" id="shunyata" aria-labelledby="meaning-title">
   <div class="meaning-text">
     <h2 id="meaning-title">Почему «Шуньята»</h2>
     <p>Мы создали «Шуньяту», чтобы соединить две вещи, которые давно были частью нашей жизни: дорогу и практику. Нам важно успеть пожить в месте — пройти его пешком, поговорить с теми, кто здесь живёт, увидеть, как меняется один и тот же склон от рассвета до вечера.</p><p>Śūnyatā — слово из санскрита. В буддийской традиции оно напоминает, что всё возникает благодаря причинам и условиям. В дороге это легко почувствовать: одно и то же место открывается по-разному в зависимости от того, когда и с кем мы туда пришли.</p><p>Мы ездим небольшими группами с местными гидами. Там, где в программе есть движение, дыхание или медитация, каждый решает, участвовать ли. В расписании оставляем время, которым можно распорядиться самому.</p><p class="meaning-zero"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><span>Круг в нашем логотипе отсылает к śūnya. В индийской математике так называли ноль. Для клуба это знак открытости новому опыту.</span></p>
   </div>
   <figure><div class="meaning-photo" style="--rx:48.3%;--ry:20%;--rd:24%"><picture><source srcset="img/moment-himalaya-sunrise-360.webp 360w, img/moment-himalaya-sunrise-640.webp 640w, img/moment-himalaya-sunrise-960.webp 960w" sizes="(max-width:979px) 100vw, 680px" type="image/webp"><img src="img/moment-himalaya-sunrise.jpg" alt="Группа на утренней практике на рассвете, руки подняты к солнцу над гималайской долиной" width="960" height="640" loading="lazy" decoding="async"></picture><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg></div><figcaption>Рассвет в Гималаях</figcaption></figure>
-</section>
-
-<nav class="tripnav" aria-label="Поездки сезона"><div class="wrap tripnav-in"><a href="#cambodia">Камбоджа <small>февраль</small></a><a href="#kohrong">Ко Ронг <small>март</small></a><a href="#china">Китай <small>март</small></a><a href="#kanchenjunga">Канченджанга <small>апрель</small></a><a href="#tibet">Тибет <small>август</small></a></div></nav>
-
-<main class="trips" id="trips">
-  <article class="trip t-cambodia" id="cambodia" data-start="2027-02-26" data-end="2027-03-08">
-    <a class="trip-photo" href="https://cambodiamoto.ru" target="_blank" rel="noopener" aria-label="Камбоджа: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/cambodia-800.webp 800w" sizes="100vw" type="image/webp"><source srcset="img/cambodia-1440.webp 1440w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/cambodia.jpg" class="photo" alt="Колонна мотоциклов на пыльной дороге, на горизонте башни храма" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">26 февраля – 8 марта 2027</span><span class="chips"><span class="flag">Осталось 5 мест</span><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Мототур</span>
-        <h2>Камбоджа</h2>
-        <span class="project">«Дорога на юг»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Ангкор → джунгли и горы → Сиануквиль · остров Ко Ронг</p>
-      <div class="trip-main">
-        <p class="trip-text">От Ангкора через деревни, джунгли и горы к морю. Маршрут один, способов два: за рулём Honda FTR 230 или в микроавтобусе. После можно остаться на неделю на острове Ко Ронг, 8–15 марта.</p>
-        <dl class="facts"><dt>Даты</dt><dd>26 февраля – 8 марта 2027</dd><dt>Длительность</dt><dd>11 дней, из них 10 в дороге</dd><dt>Ведут</dt><dd>Илья Баринов, Леонид Кутузов, Андрей Баранов, Елена Бакина</dd></dl>
-      </div>
-      <div class="aside">
-        <div class="seats"><strong>Осталось 5 мест</strong></div>
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-option"><span class="tier-price">2 200 €</span><span class="tier-label">За рулём байка</span><span class="tier-state"></span></li><li class="tier is-option"><span class="tier-price">2 000 €</span><span class="tier-label">В микроавтобусе</span><span class="tier-state"></span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%B0%D0%BC%D0%B1%D0%BE%D0%B4%D0%B6%D0%B0%2C%20%C2%AB%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%BD%D0%B0%20%D1%8E%D0%B3%C2%BB%2C%2026%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%20%E2%80%93%208%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 1 000 €.</p>
-        <a class="more" href="https://cambodiamoto.ru" target="_blank" rel="noopener">Программа и условия · cambodiamoto.ru <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>
-  <article class="trip t-kohrong" id="kohrong" data-start="2027-03-08" data-end="2027-03-15">
-    <a class="trip-photo" href="https://cambodiamoto.ru/retreat/" target="_blank" rel="noopener" aria-label="Ко Ронг: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/kohrong-800.webp 800w, img/kohrong-1200.webp 1200w" sizes="100vw" type="image/webp"><source srcset="img/kohrong-1440.webp 1440w, img/kohrong-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/kohrong.jpg" class="photo" alt="Два шезлонга в тени дерева у тихого моря, вдали острова. Ко Ронг Самлоем, соседний остров" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">8–15 марта 2027</span><span class="chips"><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Ретрит</span>
-        <h2>Ко Ронг</h2>
-        <span class="project">«Ретрит на острове»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Сиануквиль → лодка → Ко Ронг</p>
-      <div class="trip-main">
-        <p class="trip-text">Неделя на острове в Сиамском заливе. Можно приехать после мототура по Камбодже или отдельно. Утром и вечером йога, цигун и медитация. Между занятиями есть время на море. Живём в отеле 4★ у пляжа, с бассейном и завтраками. Подходит для любого уровня.</p>
-        <dl class="facts"><dt>Даты</dt><dd>8–15 марта 2027</dd><dt>Длительность</dt><dd>7 дней</dd><dt>Ведут</dt><dd>Илья Баринов, Леонид Кутузов</dd><dt>Группа</dt><dd>до 20 человек</dd></dl>
-      </div>
-      <div class="aside">
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-now"><span class="tier-price">1 000 €</span><span class="tier-label">Двухместное размещение</span><span class="tier-state">сейчас</span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%BE%20%D0%A0%D0%BE%D0%BD%D0%B3%2C%20%C2%AB%D0%A0%D0%B5%D1%82%D1%80%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B5%C2%BB%2C%208%E2%80%9315%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 1 000 €.</p>
-        <a class="more" href="https://cambodiamoto.ru/retreat/" target="_blank" rel="noopener">Программа и условия · cambodiamoto.ru/retreat <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>
-  <article class="trip t-china" id="china" data-start="2027-03-23" data-end="2027-04-02">
-    <a class="trip-photo" href="https://shangrila-trip.ru" target="_blank" rel="noopener" aria-label="Китай: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/china-800.webp 800w, img/china-1200.webp 1200w" sizes="100vw" type="image/webp"><source srcset="img/china-1440.webp 1440w, img/china-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/china.jpg" class="photo" alt="Двое монахов в красных одеждах на деревянном мостике у озера, за ними монастырь Сонгцзанлинь в Шангри-Ла" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">23 марта – 2 апреля 2027</span><span class="chips"><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Авторское путешествие</span>
-        <h2>Китай</h2>
-        <span class="project">«Путь в Шангри-Ла»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Гуанчжоу → Яншо → Шангри-Ла → Лицзян</p>
-      <div class="trip-main">
-        <p class="trip-text">Ночные огни Гуанчжоу, винчун на родине Ип Мана, туманы над карстом Яншо, утренняя пуджа в монастыре Сонгцзанлинь на 3300 метрах, старый Лицзян и озеро Лугу, где живёт народ мосо.</p>
-        <dl class="facts"><dt>Даты</dt><dd>23 марта – 2 апреля 2027</dd><dt>Длительность</dt><dd>11 дней</dd><dt>Ведут</dt><dd>Илья Баринов, Андрей Баранов, Елена Бакина</dd><dt>Группа</dt><dd>до 20 человек</dd></dl>
-      </div>
-      <div class="aside">
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-now"><span class="tier-price">2 200 €</span><span class="tier-label">Следующие 5 мест</span><span class="tier-state">сейчас</span></li><li class="tier is-next"><span class="tier-price">2 500 €</span><span class="tier-label">Для остальных участников</span><span class="tier-state">потом</span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%2C%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%B2%20%D0%A8%D0%B0%D0%BD%D0%B3%D1%80%D0%B8-%D0%9B%D0%B0%C2%BB%2C%2023%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%20%E2%80%93%202%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 1 000 €.</p>
-        <a class="more" href="https://shangrila-trip.ru" target="_blank" rel="noopener">Программа и условия · shangrila-trip.ru <span aria-hidden="true">↗</span></a>
-        <div class="trip-contacts" aria-label="Контакты по поездке">
-          <p>Маршрут, билеты и бронь: <a href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%2C%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%B2%20%D0%A8%D0%B0%D0%BD%D0%B3%D1%80%D0%B8-%D0%9B%D0%B0%C2%BB%2C%2023%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%20%E2%80%93%202%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027." target="_blank" rel="noopener">написать Андрею</a>.</p>
-          <p>Сомневаетесь, подойдёт ли вам маршрут по нагрузке, уровню практики или самочувствию? <a href="https://t.me/barinov_dao?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%B2%20%D0%A8%D0%B0%D0%BD%D0%B3%D1%80%D0%B8-%D0%9B%D0%B0%C2%BB%20%D0%B8%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%20%D0%B7%D0%B2%D0%BE%D0%BD%D0%BA%D0%B5." target="_blank" rel="noopener">Напишите Илье Баринову</a> и договоритесь о 10-минутном созвоне.</p>
-        </div>
-      </div>
-    </div>
-  </article>
-  <article class="trip t-kanchenjunga" id="kanchenjunga" data-start="2027-04-05" data-end="2027-04-20">
-    <a class="trip-photo" href="https://kanchenjunga.ru" target="_blank" rel="noopener" aria-label="Канченджанга: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/kanchenjunga-800.webp 800w, img/kanchenjunga-1200.webp 1200w" sizes="100vw" type="image/webp"><source srcset="img/kanchenjunga-1440.webp 1440w, img/kanchenjunga-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/kanchenjunga.jpg" class="photo" alt="Канченджанга в огненном свете заката" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">5–20 апреля 2027</span><span class="chips"><span class="flag">1 место по ранней цене</span><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Высокогорный трек</span>
-        <h2>Канченджанга</h2>
-        <span class="project">«Пять сокровищ снегов»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Илам → Гунса → Пангпема, 5143 м → перевал Селе Ла</p>
-      <div class="trip-main">
-        <p class="trip-text">Восточный Непал, куда пускают только по спецпермиту. Чайные холмы, цветущие рододендроны, деревни лимбу и шерпов, караваны яков и стена Жанну. Трек до северного базового лагеря третьей вершины мира, по дороге гомпы горных деревень и монастырь Таши Чолинг в Гунсе. Обратно другой долиной, через перевал Селе Ла.</p>
-        <dl class="facts"><dt>Даты</dt><dd>5–20 апреля 2027</dd><dt>Длительность</dt><dd>16 дней</dd><dt>Ведут</dt><dd>Илья Баринов, Андрей Баранов, непальский гид Манки</dd><dt>Группа</dt><dd>до 15 человек</dd></dl>
-      </div>
-      <div class="aside">
-        <div class="seats"><span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot free"></span></span><strong>По ранней цене осталось 1 место из 5</strong></div>
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-now"><span class="tier-price">2 200 €</span><span class="tier-label">Первые 5 мест</span><span class="tier-state">сейчас</span></li><li class="tier is-next"><span class="tier-price">2 500 €</span><span class="tier-label">Следующие места</span><span class="tier-state">потом</span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%B0%D0%BD%D1%87%D0%B5%D0%BD%D0%B4%D0%B6%D0%B0%D0%BD%D0%B3%D0%B0%2C%20%C2%AB%D0%9F%D1%8F%D1%82%D1%8C%20%D1%81%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B8%D1%89%20%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%B2%C2%BB%2C%205%E2%80%9320%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 1 000 €.</p>
-        <a class="more" href="https://kanchenjunga.ru" target="_blank" rel="noopener">Программа и условия · kanchenjunga.ru <span aria-hidden="true">↗</span></a>
-        <div class="trip-contacts" aria-label="Контакты по поездке">
-          <p>Маршрут, билеты и бронь: <a href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9A%D0%B0%D0%BD%D1%87%D0%B5%D0%BD%D0%B4%D0%B6%D0%B0%D0%BD%D0%B3%D0%B0%2C%20%C2%AB%D0%9F%D1%8F%D1%82%D1%8C%20%D1%81%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B8%D1%89%20%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%B2%C2%BB%2C%205%E2%80%9320%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027." target="_blank" rel="noopener">написать Андрею</a>.</p>
-          <p>Сомневаетесь, подойдёт ли вам маршрут по нагрузке, уровню практики или самочувствию? <a href="https://t.me/barinov_dao?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83%20%C2%AB%D0%9F%D1%8F%D1%82%D1%8C%20%D1%81%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B8%D1%89%20%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%B2%C2%BB%20%D0%B8%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%20%D0%B7%D0%B2%D0%BE%D0%BD%D0%BA%D0%B5." target="_blank" rel="noopener">Напишите Илье Баринову</a> и договоритесь о 10-минутном созвоне.</p>
-        </div>
-      </div>
-    </div>
-  </article>
-  <article class="trip t-tibet" id="tibet" data-start="2027-08-12" data-end="2027-08-29">
-    <a class="trip-photo" href="https://tibet2027.ru" target="_blank" rel="noopener" aria-label="Тибет: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/tibet-800.webp 800w, img/tibet-1200.webp 1200w" sizes="100vw" type="image/webp"><source srcset="img/tibet-1440.webp 1440w, img/tibet-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/tibet.jpg" class="photo" alt="Кайлас под синим небом" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">12–29 августа 2027</span><span class="chips"><span class="flag">2 места по 4 100 €</span><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Паломничество</span>
-        <h2>Тибет</h2>
-        <span class="project">«Путь к Кайласу»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Лхаса → Эверест → Гуге → Кайлас</p>
-      <div class="trip-main">
-        <p class="trip-text">Начинаем с монастырей Лхасы, едем к базовому лагерю Эвереста и руинам царства Гуге, затем идём трёхдневную кору вокруг Кайласа. С группой едет Симона Малиренко и снимает фото и видео. Съёмка входит в стоимость.</p>
-        <dl class="facts"><dt>Даты</dt><dd>12–29 августа 2027</dd><dt>Длительность</dt><dd>18 дней</dd><dt>Ведут</dt><dd>Леонид Кутузов, Ксения Абрамова, Андрей Баранов, фотограф Симона Малиренко</dd></dl>
-      </div>
-      <div class="aside">
-        <div class="seats"><span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot free"></span><span class="dot free"></span></span><strong>По 4 100 € осталось 2 места из 5</strong></div>
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-sold"><span class="tier-price">3 900 €</span><span class="tier-label">Первые 5 мест</span><span class="tier-state">продано</span></li><li class="tier is-now"><span class="tier-price">4 100 €</span><span class="tier-label">Вторые 5 мест</span><span class="tier-state">сейчас</span></li><li class="tier is-next"><span class="tier-price">4 500 €</span><span class="tier-label">Следующие места</span><span class="tier-state">потом</span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%A2%D0%B8%D0%B1%D0%B5%D1%82%2C%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%BA%20%D0%9A%D0%B0%D0%B9%D0%BB%D0%B0%D1%81%D1%83%C2%BB%2C%2012%E2%80%9329%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 2 000 €.</p>
-        <a class="more" href="https://tibet2027.ru" target="_blank" rel="noopener">Программа и условия · tibet2027.ru <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>
-</main>
-
+</section></details>
+<details class="optional wrap"><summary>Как мы путешествуем</summary><section class="wrap principles" id="why" aria-labelledby="principles-title">
+  <h2 id="principles-title">Как мы путешествуем</h2>
+  <ol><li><h3>Каждый маршрут проходим сами</h3><p>Выбираем места, договариваемся с местными гидами и едем с группой от первого до последнего дня.</p></li><li><h3>Что берём на себя</h3><p>Оформляем разрешения, организуем переезды, внутренние перелёты и отели. Помогаем выбрать рейс и забронировать дополнительные ночи до или после поездки. Андрей на связи с момента заявки.</p></li><li><h3>Кто ведёт поездки</h3><p>Практики ведут преподаватели с двадцатилетним опытом. Горные маршруты ведут те, кто сам поднимается на шести- и семитысячники. В Тибете с группой едет экспедиционный фотограф.</p></li><li><h3>Группы до 20 человек</h3><p>На Канченджангу идём группой до 15 человек.</p></li><li><h3>Практики по желанию</h3><p>Занятия подходят для разного уровня подготовки. Можно пропустить практику и провести это время по-своему.</p></li></ol>
+</section></details>
 <section class="gallery" id="moments" aria-labelledby="moments-title">
   <div class="wrap">
     <h2 id="moments-title">Как это было</h2>
-    <div class="moments"><figure class="wide" style="--col:1 / 8;--shift:0"><picture><source srcset="img/moment-japan-lake-360.webp 360w, img/moment-japan-lake-640.webp 640w, img/moment-japan-lake-960.webp 960w" sizes="(max-width:979px) 100vw, 677px" type="image/webp"><img src="img/moment-japan-lake.jpg" alt="Осенний лес с красными и жёлтыми деревьями над синим озером с островами" width="960" height="480" loading="lazy" decoding="async"></picture></figure><figure style="--col:9 / 12;--shift:3rem"><picture><source srcset="img/moment-wudang-taiji-360.webp 360w, img/moment-wudang-taiji-640.webp 640w, img/moment-wudang-taiji-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-wudang-taiji.jpg" alt="Девушка в белом костюме для тайцзи в низкой стойке у ворот храма Пурпурного облака" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:2 / 5;--shift:1rem"><picture><source srcset="img/moment-himalaya-group-360.webp 360w, img/moment-himalaya-group-640.webp 640w, img/moment-himalaya-group-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-group.jpg" alt="Счастливая группа на фоне снежных вершин" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:6 / 11;--shift:0"><picture><source srcset="img/moment-bhutan-dochula-360.webp 360w, img/moment-bhutan-dochula-640.webp 640w, img/moment-bhutan-dochula-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-bhutan-dochula.jpg" alt="Мотоциклы у чортенов перевала Дочула" width="960" height="640" loading="lazy" decoding="async"></picture></figure><figure style="--col:11 / 13;--shift:5rem"><picture><source srcset="img/moment-japan-pine-360.webp 360w, img/moment-japan-pine-640.webp 640w, img/moment-japan-pine-960.webp 960w" sizes="(max-width:979px) 50vw, 193px" type="image/webp"><img src="img/moment-japan-pine.jpg" alt="Ветви японской сосны на фоне солнца и облаков, справа небоскрёб" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:1rem"><picture><source srcset="img/moment-himalaya-flags-360.webp 360w, img/moment-himalaya-flags-640.webp 640w, img/moment-himalaya-flags-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-flags.jpg" alt="Группа на перевале среди молитвенных флагов" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:5 / 10;--shift:0"><picture><source srcset="img/moment-china-gate-360.webp 360w, img/moment-china-gate-640.webp 640w, img/moment-china-gate-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-china-gate.jpg" alt="Вся группа под резными воротами-пайфан, за ними горы в дымке" width="960" height="640" loading="lazy" decoding="async"></picture></figure><figure style="--col:10 / 13;--shift:3rem"><picture><source srcset="img/moment-japan-fuji-360.webp 360w, img/moment-japan-fuji-640.webp 640w, img/moment-japan-fuji-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-japan-fuji.jpg" alt="Вершина Фудзи над облаками, на переднем плане сосны и жёлтые цветы" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-china-circle-360.webp 360w, img/moment-china-circle-640.webp 640w, img/moment-china-circle-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-china-circle.jpg" alt="Двое практикуют на большом круге инь-ян в сумерках, вокруг триграммы багуа" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:5 / 12;--shift:0"><picture><source srcset="img/moment-bhutan-ridge-360.webp 360w, img/moment-bhutan-ridge-640.webp 640w, img/moment-bhutan-ridge-960.webp 960w" sizes="(max-width:979px) 100vw, 677px" type="image/webp"><img src="img/moment-bhutan-ridge.jpg" alt="Мотоциклы группы в ряд на перевале на фоне гор" width="960" height="480" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-japan-climb-360.webp 360w, img/moment-japan-climb-640.webp 640w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-japan-climb.jpg" alt="Участница в жёлтой куртке поднимается по каменистой тропе, ниже море облаков" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:5 / 8;--shift:4rem"><picture><source srcset="img/moment-himalaya-qigong-360.webp 360w, img/moment-himalaya-qigong-640.webp 640w, img/moment-himalaya-qigong-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-qigong.jpg" alt="Группа на практике цигун на террасе лоджи с видом на гималайские вершины" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:9 / 13;--shift:0"><picture><source srcset="img/moment-japan-garden-360.webp 360w, img/moment-japan-garden-640.webp 640w, img/moment-japan-garden-960.webp 960w" sizes="(max-width:979px) 100vw, 387px" type="image/webp"><img src="img/moment-japan-garden.jpg" alt="Японский сад с прудом и соснами на фоне небоскрёбов Токио" width="960" height="640" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-bhutan-yaks-360.webp 360w, img/moment-bhutan-yaks-640.webp 640w, img/moment-bhutan-yaks-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-bhutan-yaks.jpg" alt="Мотоциклы группы едут по горной дороге среди яков" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:5 / 8;--shift:0"><picture><source srcset="img/moment-wudang-stairs-360.webp 360w, img/moment-wudang-stairs-640.webp 640w, img/moment-wudang-stairs-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-wudang-stairs.jpg" alt="Крутая каменная лестница между стенами храма в тумане, на ступенях трое из группы" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:8 / 13;--shift:3rem"><picture><source srcset="img/moment-bhutan-morning-360.webp 360w, img/moment-bhutan-morning-640.webp 640w, img/moment-bhutan-morning-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-bhutan-morning.jpg" alt="Райдеры в шлемах на мотоциклах перед выездом" width="960" height="640" loading="lazy" decoding="async"></picture></figure></div>
+    <div class="moments"><figure class="wide" style="--col:1 / 8;--shift:0"><picture><source srcset="img/moment-japan-lake-360.webp 360w, img/moment-japan-lake-640.webp 640w, img/moment-japan-lake-960.webp 960w" sizes="(max-width:979px) 100vw, 677px" type="image/webp"><img src="img/moment-japan-lake.jpg" alt="Осенний лес с красными и жёлтыми деревьями над синим озером с островами" width="960" height="480" loading="lazy" decoding="async"></picture></figure><figure style="--col:9 / 12;--shift:3rem"><picture><source srcset="img/moment-wudang-taiji-360.webp 360w, img/moment-wudang-taiji-640.webp 640w, img/moment-wudang-taiji-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-wudang-taiji.jpg" alt="Девушка в белом костюме для тайцзи в низкой стойке у ворот храма Пурпурного облака" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:2 / 5;--shift:1rem"><picture><source srcset="img/moment-himalaya-group-360.webp 360w, img/moment-himalaya-group-640.webp 640w, img/moment-himalaya-group-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-group.jpg" alt="Счастливая группа на фоне снежных вершин" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:6 / 11;--shift:0"><picture><source srcset="img/moment-bhutan-dochula-360.webp 360w, img/moment-bhutan-dochula-640.webp 640w, img/moment-bhutan-dochula-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-bhutan-dochula.jpg" alt="Мотоциклы у чортенов перевала Дочула" width="960" height="640" loading="lazy" decoding="async"></picture></figure></div>
+    <details class="more-photos"><summary>Ещё фотографии из поездок</summary><div class="moments"><figure style="--col:11 / 13;--shift:5rem"><picture><source srcset="img/moment-japan-pine-360.webp 360w, img/moment-japan-pine-640.webp 640w, img/moment-japan-pine-960.webp 960w" sizes="(max-width:979px) 50vw, 193px" type="image/webp"><img src="img/moment-japan-pine.jpg" alt="Ветви японской сосны на фоне солнца и облаков, справа небоскрёб" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:1rem"><picture><source srcset="img/moment-himalaya-flags-360.webp 360w, img/moment-himalaya-flags-640.webp 640w, img/moment-himalaya-flags-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-flags.jpg" alt="Группа на перевале среди молитвенных флагов" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:5 / 10;--shift:0"><picture><source srcset="img/moment-china-gate-360.webp 360w, img/moment-china-gate-640.webp 640w, img/moment-china-gate-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-china-gate.jpg" alt="Вся группа под резными воротами-пайфан, за ними горы в дымке" width="960" height="640" loading="lazy" decoding="async"></picture></figure><figure style="--col:10 / 13;--shift:3rem"><picture><source srcset="img/moment-japan-fuji-360.webp 360w, img/moment-japan-fuji-640.webp 640w, img/moment-japan-fuji-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-japan-fuji.jpg" alt="Вершина Фудзи над облаками, на переднем плане сосны и жёлтые цветы" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-china-circle-360.webp 360w, img/moment-china-circle-640.webp 640w, img/moment-china-circle-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-china-circle.jpg" alt="Двое практикуют на большом круге инь-ян в сумерках, вокруг триграммы багуа" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:5 / 12;--shift:0"><picture><source srcset="img/moment-bhutan-ridge-360.webp 360w, img/moment-bhutan-ridge-640.webp 640w, img/moment-bhutan-ridge-960.webp 960w" sizes="(max-width:979px) 100vw, 677px" type="image/webp"><img src="img/moment-bhutan-ridge.jpg" alt="Мотоциклы группы в ряд на перевале на фоне гор" width="960" height="480" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-japan-climb-360.webp 360w, img/moment-japan-climb-640.webp 640w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-japan-climb.jpg" alt="Участница в жёлтой куртке поднимается по каменистой тропе, ниже море облаков" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:5 / 8;--shift:4rem"><picture><source srcset="img/moment-himalaya-qigong-360.webp 360w, img/moment-himalaya-qigong-640.webp 640w, img/moment-himalaya-qigong-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-himalaya-qigong.jpg" alt="Группа на практике цигун на террасе лоджи с видом на гималайские вершины" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:9 / 13;--shift:0"><picture><source srcset="img/moment-japan-garden-360.webp 360w, img/moment-japan-garden-640.webp 640w, img/moment-japan-garden-960.webp 960w" sizes="(max-width:979px) 100vw, 387px" type="image/webp"><img src="img/moment-japan-garden.jpg" alt="Японский сад с прудом и соснами на фоне небоскрёбов Токио" width="960" height="640" loading="lazy" decoding="async"></picture></figure><figure style="--col:1 / 4;--shift:2rem"><picture><source srcset="img/moment-bhutan-yaks-360.webp 360w, img/moment-bhutan-yaks-640.webp 640w, img/moment-bhutan-yaks-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-bhutan-yaks.jpg" alt="Мотоциклы группы едут по горной дороге среди яков" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure style="--col:5 / 8;--shift:0"><picture><source srcset="img/moment-wudang-stairs-360.webp 360w, img/moment-wudang-stairs-640.webp 640w, img/moment-wudang-stairs-960.webp 960w" sizes="(max-width:979px) 50vw, 290px" type="image/webp"><img src="img/moment-wudang-stairs.jpg" alt="Крутая каменная лестница между стенами храма в тумане, на ступенях трое из группы" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="wide" style="--col:8 / 13;--shift:3rem"><picture><source srcset="img/moment-bhutan-morning-360.webp 360w, img/moment-bhutan-morning-640.webp 640w, img/moment-bhutan-morning-960.webp 960w" sizes="(max-width:979px) 100vw, 483px" type="image/webp"><img src="img/moment-bhutan-morning.jpg" alt="Райдеры в шлемах на мотоциклах перед выездом" width="960" height="640" loading="lazy" decoding="async"></picture></figure></div></details>
   </div>
 </section>
-
-<section class="wrap about" id="about" aria-labelledby="about-title">
-  <div class="about-head">
-    <ul class="stats"><li><b>2009</b><span>год, когда мы начали организовывать поездки</span></li><li><b>50+</b><span>путешествий в разные уголки мира</span></li></ul>
-    <div class="about-text">
-      <h2 id="about-title">Кто мы</h2>
-      <p>Мы команда организаторов и преподавателей из Санкт-Петербурга. Прошли кору вокруг Кайласа, проехали Бутан на мотоциклах и практиковали тайцзи у даосских храмов в горах Удан. Летом проводим Йогафест на Ладоге.</p><p>Многие из тех, кто начинал с одной поездки, возвращаются с нами в дорогу.</p>
-      <ul class="places" aria-label="Где мы бывали"><li>Тибет и Кайлас</li><li>Бутан</li><li>Китай</li><li>Япония</li><li>Индия</li><li>Патагония</li><li>Красное море</li><li>Алтай</li><li>Ладога</li></ul>
-    </div>
-  </div>
-  <div>
-    <h3 class="sub">Команда</h3>
-    <div class="team"><article class="person"><picture><source srcset="img/team-andrey-400.webp 400w, img/team-andrey-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-andrey.jpg" alt="Андрей Баранов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Андрей Баранов</h3><p class="role">Основатель клуба и организатор путешествий</p><p>Андрей организует туры с 2009 года. За это время он собрал и провёл больше 50 путешествий по всему миру. Сам продумывает маршрут, договаривается с местными гидами и едет вместе с группой. С ним можно заранее обсудить всё, от перелёта до того, сколько сил потребует маршрут. Сооснователь проекта «Вселенная нейрохакинга», проводит Йогафест на Ладоге.</p></article><article class="person"><picture><source srcset="img/team-ilya-400.webp 400w, img/team-ilya-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-ilya.jpg" alt="Илья Баринов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Илья Баринов</h3><p class="role">Йога, тайцзи и восстановление</p><p>Илья — трёхкратный чемпион Европы по тайцзи-цюань, реабилитолог, кинезиолог и ведущий инструктор курса по йоге. Больше 20 лет занимается телесными и восточными практиками. Мы с ним провели много совместных путешествий. В поездках Илья ведёт занятия и помогает подобрать нагрузку с учётом подготовки и самочувствия.</p></article><article class="person"><picture><source srcset="img/team-leonid-400.webp 400w, img/team-leonid-800.webp 800w" sizes="(max-width:599px) 100vw, (max-width:979px) 50vw, 380px" type="image/webp"><img src="img/team-leonid.jpg" alt="Леонид Кутузов" width="800" height="1000" loading="lazy" decoding="async"></picture><h3>Леонид Кутузов</h3><p class="role">Горные маршруты и медитация</p><p>Леонид — президент Федерации йоги Санкт-Петербурга и основатель проекта «Вселенная нейрохакинга». Путешествует больше 20 лет, ходит в горы и поднимается на шести- и семитысячники. Практикует йогу с 1998 года, преподаёт с 2000-го. Больше 15 лет проводит выездные ретриты. В поездках ведёт медитации и дыхательные практики и рассказывает, как они влияют на мозг.</p></article></div>
-  </div>
-  <section class="about-text private-tour" id="private-tour" aria-labelledby="private-tour-title">
-    <h2 id="private-tour-title">Индивидуальный тур</h2>
-    <p>Если хотите поехать вдвоём, семьёй или своей компанией, соберём маршрут под ваши даты, интересы и темп. Расскажите Андрею, куда хочется поехать, кто будет с вами и сколько времени есть на путешествие.</p>
-    <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%82%D1%83%D1%80.%20%D0%9D%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%3A%20%E2%80%A6%20%D0%94%D0%B0%D1%82%D1%8B%3A%20%E2%80%A6%20%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D0%B0%D1%81%3A%20%E2%80%A6" target="_blank" rel="noopener">Обсудить тур с Андреем</a>
-  </section>
-</section>
-
-<section class="wrap principles" id="why" aria-labelledby="principles-title">
-  <h2 id="principles-title">Как мы путешествуем</h2>
-  <ol><li><h3>Каждый маршрут проходим сами</h3><p>Выбираем места, договариваемся с местными гидами и едем с группой от первого до последнего дня.</p></li><li><h3>Что берём на себя</h3><p>Оформляем разрешения, организуем переезды, внутренние перелёты и отели. Помогаем выбрать рейс и забронировать дополнительные ночи до или после поездки. Андрей на связи с момента заявки.</p></li><li><h3>Кто ведёт поездки</h3><p>Практики ведут преподаватели с двадцатилетним опытом. Горные маршруты ведут те, кто сам поднимается на шести- и семитысячники. В Тибете с группой едет экспедиционный фотограф.</p></li><li><h3>Группы до 20 человек</h3><p>На Канченджангу идём группой до 15 человек.</p></li><li><h3>Практики по желанию</h3><p>Занятия подходят для разного уровня подготовки. Можно пропустить практику и провести это время по-своему.</p></li></ol>
-</section>
-
 
 
 <section class="wrap faq" id="faq" aria-labelledby="faq-title">
@@ -674,9 +465,10 @@ footer a{color:var(--ink-soft)}
     </div>
   </div>
 </section>
+</main>
 
 <footer class="wrap">
-  <span>Клуб путешествий Шуньята · Андрей Баранов · 2026–2027. Места и цены на 5 ноября 2026.</span>
+  <span>Клуб путешествий Шуньята · Андрей Баранов · 2026–2027. Места и цены на <time id="as-of" datetime="2026-12-15">15 декабря 2026</time>.</span>
   <span>Фото с Wikimedia Commons, кадрировано: Шангри-Ла: <a href="https://commons.wikimedia.org/w/index.php?curid=72452742" target="_blank" rel="noopener">Luca Casartelli</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Кайлас: <a href="https://commons.wikimedia.org/wiki/File:Kailash-Tibet-27-Sept-2018.jpg" target="_blank" rel="noopener">Tibetissimo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Ко Ронг Самлоем: <a href="https://commons.wikimedia.org/wiki/File:Cambodia_island_paradise_koh_rong_sanloem.jpg" target="_blank" rel="noopener">Wikirictor</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Гималаи, обложка: <a href="https://commons.wikimedia.org/wiki/File:Gokyo_Lake,_Arakamtse,_Cholatse,_Nepal,_Himalayas.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Остальные снимки из материалов поездок.</span>
 </footer>
 
@@ -684,56 +476,25 @@ footer a{color:var(--ink-soft)}
 
 <div class="dock">
   <span class="dock-text">Андрей Баранов</span>
-  <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Подобрать поездку</a>
+  <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Спросить Андрея</a>
 </div>
 
 <script>
 (function(){
-  var DAY=864e5, now=new Date(); now.setHours(0,0,0,0);
-  function plural(n){var a=n%10,b=n%100;if(a===1&&b!==11)return 'день';if(a>=2&&a<=4&&(b<10||b>=20))return 'дня';return 'дней';}
-  var nextFound=false;
-  document.querySelectorAll('.trip').forEach(function(t){
-    var s=new Date(t.dataset.start+'T00:00:00'), e=new Date(t.dataset.end+'T00:00:00');
-    var badge=t.querySelector('.status'), link=document.querySelector('.tripnav a[href="#'+t.id+'"]');
-    if(!badge||isNaN(s))return;
-    if(now>e){badge.textContent='Состоялось';badge.hidden=false;if(link)link.classList.add('is-past');
-      var f=t.querySelector('.flag'); if(f)f.hidden=true;
-      var row=document.querySelector('.season-list a[href="#'+t.id+'"]'); if(row)row.parentNode.classList.add('is-past'); return;}
-    if(now>=s){badge.textContent='Идёт сейчас';badge.hidden=false;nextFound=true;return;}
-    if(!nextFound){var d=Math.round((s-now)/DAY);badge.textContent='Старт через '+d+' '+plural(d);badge.hidden=false;nextFound=true;}
+  var cards=document.querySelectorAll('.route-link');
+  function select(el){cards.forEach(function(a){a.classList.toggle('is-chosen',a===el)})}
+  cards.forEach(function(a){
+    a.addEventListener('mouseenter',function(){select(a)});
+    a.addEventListener('focus',function(){select(a)});
   });
-
-  // Один тег оставляет в списке подходящие поездки, повторное нажатие показывает все
-  var tags=document.querySelectorAll('.tag'), rows=document.querySelectorAll('.season-list li');
-  var empty=document.querySelector('.season-empty');
-  tags.forEach(function(tg){tg.addEventListener('click',function(){
-    var on=tg.getAttribute('aria-pressed')!=='true';
-    tags.forEach(function(x){x.setAttribute('aria-pressed','false');});
-    if(on)tg.setAttribute('aria-pressed','true');
-    rows.forEach(function(li){li.hidden=on&&li.dataset.moods.split(' ').indexOf(tg.dataset.mood)<0;});
-    empty.hidden=Array.from(rows).some(function(li){return !li.hidden&&!li.classList.contains('is-past');});
-  });});
-
+  var motion=matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 960px)');
+  var cover=document.querySelector('.feature img'),tick=false;
+  if(cover)window.addEventListener('scroll',function(){
+    if(!tick&&motion.matches&&scrollY<1200){tick=true;requestAnimationFrame(function(){
+      cover.style.setProperty('--shift',Math.min(scrollY*.046,28)+'px');tick=false
+    })}
+  },{passive:true});
   if(!('IntersectionObserver' in window))return;
-  var smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // строка поездок видна, пока главы пересекают верх экрана; текущая глава подсвечена
-  var nav=document.querySelector('.tripnav'), trips=document.querySelector('.trips');
-  if(nav&&trips){
-    var row=nav.querySelector('.tripnav-in');
-    new IntersectionObserver(function(es){nav.classList.toggle('is-on',es[0].isIntersecting);},{rootMargin:'0px 0px -99% 0px'}).observe(trips);
-    var current=new IntersectionObserver(function(es){es.forEach(function(en){
-      if(!en.isIntersecting)return;
-      row.querySelectorAll('a').forEach(function(a){
-        if(a.getAttribute('href')!=='#'+en.target.id){a.removeAttribute('aria-current');return;}
-        a.setAttribute('aria-current','true');
-        var r=a.getBoundingClientRect(), b=row.getBoundingClientRect();
-        if(r.left<b.left||r.right>b.right)row.scrollTo({left:row.scrollLeft+r.left-b.left-(b.width-r.width)/2,behavior:smooth?'smooth':'auto'});
-      });
-    });},{rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('.trip').forEach(function(t){current.observe(t);});
-  }
-
   // плашка «Помочь с выбором»: первый экран уже прокручен, а до контактов ещё не дошли
   var dock=document.querySelector('.dock'), hero=document.querySelector('.masthead'), contact=document.querySelector('.contact');
   if(dock&&hero&&contact){

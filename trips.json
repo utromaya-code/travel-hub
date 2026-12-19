@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "asOf": "2026-12-15",
+  "currency": "EUR",
+  "metrika": null,
+  "leadsEnabled": false,
+  "tours": {
+    "cambodia": {
+      "motorcycle": 2200, "van": 2000, "deposit": 1000, "remaining": 5,
+      "single": 400, "upgrade": 300, "increaseOn": "2027-01-01"
+    },
+    "kohrong": {
+      "price": 1000, "deposit": 1000, "single": 500, "remaining": null
+    },
+    "china": {
+      "early": 2200, "standard": 2500, "deposit": 1000, "single": 600,
+      "earlyRemaining": 5, "remaining": null
+    },
+    "kanchenjunga": {
+      "early": 2200, "standard": 2500, "deposit": 1000,
+      "earlyRemaining": 1, "remaining": null
+    },
+    "tibet": {
+      "soldPrice": 3900, "early": 4100, "standard": 4500, "deposit": 2000,
+      "earlyRemaining": 1, "remaining": null, "flight": 500, "single": 600
+    }
+  }
+}

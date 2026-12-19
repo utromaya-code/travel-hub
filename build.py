@@ -4,21 +4,14 @@
     python3 build.py                 -> index.html (картинки из папки img/)
     python3 build.py --inline OUT    -> одна страница с картинками внутри (для превью)
 
-Места, цены и ранние тарифы меняются в content.json:
-  seats   {"left": осталось, "total": всего или null, "of": "по ранней цене", "по 4 100 €" или ""}
-  hidden true: не показывать поездку и подписи её фото на сайте
-  closed {"title", "text", необязательно "link" и "label"}: вместо продажи короткая заметка под каталогом
-  waitlist true: мест нет, кнопка «Записаться в лист ожидания» (тексты в waitlist), seats.left 0
-  tiers   ступени цены, state: sold (продано) / now (сейчас) / next (потом) / option (вариант)
-  callout {"title", "text"} плашка в правой колонке с необязательной подписью
-          при seats.left = 1 колонка, флажок на фото и строка в «Поездках по месяцам» выделены как последнее место
-  urgency надпись на фото, hot статус поездки в «Поездках по месяцам» (там поездки идут по датам)
-  pos     точка кадра для карточки и большого фото поездки
+Цены, свободные места и дата актуальности — в trips.json. Описания — в content.json.
+  hidden true: не показывать поездку
+  closed {"title", "text", необязательно "link" и "label"}: заметка под каталогом
   reviews отзывы {"name", "trip", "text", "photo": имя файла в img/ без расширения или пусто};
           пока список пустой, секции на странице нет
   gallery снимки прошлых поездок «Как это было»: img, ratio (3:2, 4:5, 2:1), pos, col, shift, wide, cap, alt
   hero.cover  фото обложки, подпись и точки кадрирования
-  season  каталог: заголовок и фильтр (tags; у поездки moods)
+  season  заголовок каталога
   meaning, principles  «Почему „Шуньята“», «Как мы путешествуем»
   contact.photo фон блока контактов, файл из img/ без расширения
 
@@ -38,11 +31,15 @@ ROOT = Path(__file__).resolve().parent
 IMG = ROOT / "img"
 C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 META = C["meta"]
-# Прошедшие поездки (end раньше дня сборки) на сайт не попадают: записаться на них уже нельзя.
-# Между сборками скрипт на странице помечает их «Состоялось» и убирает из «Поездок по месяцам».
+CATALOG = json.loads((ROOT / "trips.json").read_text(encoding="utf-8"))
+stamp = date.fromisoformat(CATALOG["asOf"])
+months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+META["updated"] = f"{stamp.day} {months[stamp.month-1]} {stamp.year}"
 TODAY = date.today().isoformat()
 VISIBLE = [t for t in C["tours"] if t["end"] >= TODAY and not t.get("hidden")]
 TOURS = [t for t in VISIBLE if not t.get("closed")]
+for trip in TOURS:
+    trip["offer"] = CATALOG["tours"][trip["id"]]
 
 
 FONT_FACES = """
@@ -152,114 +149,63 @@ picture{display:contents}
 .nf{flex:1;width:100%;display:grid;align-content:center;padding-block:3rem 5rem}
 .nf .hero h1{font-size:clamp(2.5rem,6vw,5.8rem)}
 
-/* Каталог */
-.season{padding-block:clamp(3rem,6.8vw,6rem) 0}
-.season-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;margin-bottom:clamp(1.5rem,3vw,2.3rem)}
-.season h2{margin:0;font:400 clamp(2.65rem,4.9vw,4.8rem)/1.02 var(--f-display);letter-spacing:-.05em}
-.season-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-.tag{appearance:none;cursor:pointer;padding:.48rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);
-  font:500 .9rem/1.2 var(--f-body);transition:border-color 150ms ease-out,background-color 150ms ease-out,color 150ms ease-out}
-.tag:hover{border-color:var(--ink)}
-.tag[aria-pressed="true"]{background:var(--aqua-splash);border-color:var(--on-aqua-splash);color:var(--on-aqua-splash)}
-.season-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.5rem,3.4vw,3rem) clamp(1rem,2.4vw,2.25rem)}
-.season-list li{min-width:0}
-.season-list li[hidden],.season-list li.is-past{display:none}
-.season-list a{display:flex;flex-direction:column;height:100%;border-bottom:1px solid var(--line);text-decoration:none;padding-bottom:.85rem}
-.season-list h3{margin:.45rem 0 .15rem;font:400 clamp(1.85rem,3.1vw,3rem)/1.02 var(--f-display);letter-spacing:-.04em;overflow-wrap:anywhere}
-.season-list a:hover h3{color:var(--stamp)}
-.season-card-media{overflow:hidden;aspect-ratio:16/10;background:#D9D1C6}
-.season-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.season-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem .85rem;margin-top:.8rem}
-.se-dates{color:var(--ink-soft);font-size:.89rem;font-variant-numeric:tabular-nums}
-.se-price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.se-project{color:var(--ink-soft)}
-.season-card-foot{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin-top:auto;padding-top:.8rem;font-size:.88rem}
-.se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
-.season-list a:hover .se-action{text-decoration-color:currentColor}
-.se-what{font-weight:500;color:var(--stamp)}
-.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
-.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.season{padding-top:clamp(2rem,4vw,4rem)}
+.season h2{margin:0 0 .65em;font:400 clamp(1.86rem,4.55vw,4.35rem)/1.07 var(--f-display);letter-spacing:-.05em}
+.season-list{margin:0;padding:0;list-style:none;position:relative}
+.season-list li{border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.season-list li:first-child{border-top:1px solid var(--line)}
+.route-link{display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:clamp(.75rem,3.8vw,1.35rem);padding:.9rem 0;text-decoration:none;align-items:center}
+.tour-art{grid-column:1;grid-row:1/5;aspect-ratio:4/5;width:100%;max-height:160px;overflow:hidden;background:var(--line)}
+.tour-art img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%);display:block}
+.route-link h3{margin:.16em 0;font:400 clamp(1.58rem,3.4vw,2.25rem)/1.07 var(--f-display);letter-spacing:-.04em}
+.route-link:hover h3,.route-link:focus-visible h3{color:var(--stamp)}
+.offer-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem .4rem;color:var(--ink-soft);font:400 clamp(.79rem,1.35vw,.96rem)/1.35 var(--f-body);font-variant-numeric:tabular-nums}
+.offer-line strong{color:var(--stamp);white-space:nowrap;font-weight:600}
+.tour-brief{color:var(--ink-soft);font-size:clamp(.92rem,1.3vw,1.04rem);line-height:1.32;text-wrap:pretty}
+.tour-note{font-size:.84rem;line-height:1.32;color:var(--stamp);margin-top:.25rem}
+.tour-note:empty{display:none}
+.closed-note{margin-top:1.5rem;display:flex;align-items:baseline;gap:.4rem 1.65rem;flex-wrap:wrap}
+.closed-note h3{margin:0;font:400 clamp(1.38rem,2.1vw,1.75rem)/1.18 var(--f-display);letter-spacing:-.03em}
 .closed-note p{margin:0;color:var(--ink-soft)}
 .closed-note a{color:var(--stamp);text-underline-offset:.2em}
-.season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
-@media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){
-  .season-list{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .season-list li{grid-column:span 2}
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(-n+2),
-  .season:not(:has(.tag[aria-pressed="true"],.is-past)) .season-list li:nth-child(n+6):nth-last-child(-n+2){grid-column:span 3}
+@media(min-width:940px){
+ .season-list{padding-left:52%}
+ .route-link{display:block;padding:1.05rem 0}
+ .tour-art{position:absolute;inset:0 auto 0 0;width:46%;height:100%;max-height:none;opacity:0;pointer-events:none;transition:opacity .32s ease}
+ .is-chosen .tour-art{opacity:1}
+ .route-link h3{margin:.13em 0}
+ .tour-note{display:block}
+ .tour-note:empty{display:none}
 }
-
-/* строка поездок: появляется, пока на экране главы */
-.tripnav{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);
-  transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
-.tripnav.is-on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
-.tripnav-in{display:flex;gap:1.5rem;height:var(--bar);overflow-x:auto;scrollbar-width:none}
-.tripnav-in::-webkit-scrollbar{display:none}
-.tripnav a{display:flex;align-items:center;gap:.45rem;flex-shrink:0;padding-top:2px;border-bottom:2px solid transparent;
-  text-decoration:none;font:600 .9rem/1 var(--f-body);color:var(--ink-soft);white-space:nowrap}
-.tripnav small{font:400 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tripnav a:hover{color:var(--ink)}
-.tripnav a[aria-current]{color:var(--stamp);border-bottom-color:var(--stamp)}
-.tripnav a.is-past{opacity:.55}
-.tripnav a:focus-visible{outline-offset:-2px}
-
-/* поездки: фото на всю ширину экрана, текст по сетке страницы */
-.trips{display:grid;gap:clamp(4.5rem,10vw,8rem);padding-block:clamp(3.5rem,8vw,6.5rem)}
-.trip{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
-.trip-photo{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;color:var(--on-photo);text-decoration:none;background:#34332E;max-width:100rem;margin-inline:auto;width:100%}
-@media (min-width:600px){.trip-photo{aspect-ratio:auto;height:clamp(22rem,52vw,39rem)}}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
-.trip-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--scrim) 0%,rgba(6,10,12,.45) 30%,rgba(6,10,12,0) 58%)}
-.cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--edge) clamp(1.5rem,4.5vw,3.5rem);display:grid;gap:.55rem}
-.kicker{font:500 1rem/1.3 var(--f-body);opacity:.9}
-.trip h2{margin:0;font:400 clamp(2.7rem,8.1vw,8rem)/.96 var(--f-display);letter-spacing:-.06em;overflow-wrap:anywhere}
-.project{font:500 clamp(1.05rem,2vw,1.4rem)/1.3 var(--f-body)}
-/* даты слева, флажки справа: в одной строке, поэтому не наезжают друг на друга на любой ширине */
-.badges{position:absolute;z-index:1;top:clamp(1rem,3vw,2rem);left:var(--edge);right:var(--edge);
-  display:flex;justify-content:space-between;align-items:flex-start;gap:.9rem}
-.stamp{flex:0 1 auto;min-width:0;background:var(--chip-bg);color:#342A24;padding:.45rem .6rem;font:500 .83rem/1.15 var(--f-body);font-variant-numeric:tabular-nums}
-.chips{flex:0 1 auto;min-width:0;display:grid;gap:.35rem;justify-items:end}
-.flag,.status{padding:.4rem .6rem;font:500 .85rem/1.2 var(--f-body);text-align:right}
-.flag{background:var(--fill);color:var(--on-fill)}
-.flag.is-last{font-weight:600}
-.status{background:var(--chip-bg);color:#111A1C}
-
-/* под фото: маршрут на всю ширину, ниже описание и правая колонка начинаются на одной линии */
-.trip-body{display:grid;gap:1.75rem;padding-top:clamp(1.5rem,3.5vw,2.5rem)}
-@media (min-width:880px){.trip-body{grid-template-columns:minmax(0,1fr) 23rem;column-gap:clamp(2rem,5vw,4.5rem)}.route{grid-column:1/-1}}
-.trip-main{min-width:0;display:grid;gap:1rem;align-content:start}
-.route{margin:0 0 -.75rem;font:500 .82rem/1.5 var(--f-mono);color:var(--stamp);letter-spacing:.02em}
-.trip-text{margin:0;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.62;max-width:60ch}
-.facts{margin:0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.55rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.facts dt{font:400 .95rem/1.6 var(--f-body);color:var(--ink-soft)}
-.facts dd{margin:0;font-variant-numeric:tabular-nums}
-
-/* правая колонка: места, цена, действия */
-.aside{display:grid;gap:.7rem;align-content:start;min-width:0}
-.aside-label{margin:0;font:400 .95rem/1.4 var(--f-body);color:var(--ink-soft)}
-.seats{display:grid;gap:.45rem;padding:.9rem 1rem;border-radius:4px;background:var(--stamp-wash)}
-.seats strong{font:600 1.05rem/1.3 var(--f-body);color:var(--stamp)}
-.seats-note{font-size:.92rem;color:var(--ink-soft)}
-/* последнее место: сплошной акцентный блок, самый заметный элемент колонки */
-.seats.is-last{background:var(--fill);color:var(--on-fill)}
-.seats.is-last strong{font-size:1.45rem;line-height:1.15;color:var(--on-fill)}
-.seats.is-last .seats-note{color:var(--on-fill);opacity:.85}
-.seats.is-last .dot{background:var(--on-fill);opacity:.3}
-.seats.is-last .dot.free{background:var(--on-fill);opacity:1}
-.dots{display:flex;flex-wrap:wrap;gap:5px}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--ink-soft);opacity:.28}
-.dot.free{background:var(--stamp);opacity:1}
-.ladder{margin:0;padding:0;list-style:none;display:grid}
-.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.tier:first-child{border-top:1px solid var(--line)}
-.tier-price{font:600 1.05rem/1.3 var(--f-body)}
-.tier-label{font-size:.9rem;color:var(--ink-soft)}
-.tier-state{font:500 .8rem/1 var(--f-body);color:var(--ink-soft)}
-.tier.is-sold .tier-price{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-soft);font-weight:500}
-.tier.is-now .tier-price{font-size:1.25rem;color:var(--ink)}
-.tier.is-now .tier-state{background:var(--aqua-splash);color:var(--on-aqua-splash);padding:.3rem .45rem;border-radius:3px}
-.tier.is-next .tier-price{color:var(--ink-soft);font-weight:500}
+@media(min-width:960px) and (prefers-reduced-motion:no-preference){
+ .feature img{transform:translateY(var(--shift,0px)) scale(1.12)}
+}
+@media(max-width:365px){.top .top-contact{display:none}.feature .hero .btn{padding-inline:.72rem}}
+body .about{padding-block:3.2rem 1.2rem;gap:1.55rem}
+body .about-head{display:block}
+body .about-text p{max-width:62ch}
+.optional>summary,.person summary,.more-photos summary{cursor:pointer;line-height:1.4;padding:.85rem 0;text-underline-offset:.2em}
+.optional>summary:hover,.person summary:hover,.more-photos summary:hover{text-decoration:underline}
+.person summary{font-size:.89rem;color:var(--ink-soft);padding:.45rem 0}
+.optional>summary{border-top:1px solid var(--line);font-size:1.04rem}
+.optional .meaning,.optional .principles{padding:1.25rem 0 2rem}
+.optional h2{display:none}
+.optional .principles ol{grid-column:1/-1}
+.optional .private-tour{border:0;padding:1rem 0}
+body .gallery{margin-top:2rem;padding-block:2.6rem}
+body .gallery .moments{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,1.1vw,1rem)}
+body .gallery .moments figure{grid-column:auto;margin:0}
+body .gallery .moments img{aspect-ratio:4/5;object-fit:cover}
+body .gallery h2{margin-bottom:1.5rem}
+@media(max-width:719px){
+ body .team{grid-template-columns:1fr;gap:1.25rem}
+ body .person{grid-template-columns:26% 1fr;gap:.25rem 1rem}
+ body .person img{grid-row:1/4;grid-column:1;margin:0}body .person details{grid-column:2}body .person p[open]{margin-top:.25rem}
+ body .person h3{font-size:1.1rem}
+ body .person .role{font-size:.9rem}
+ body .gallery .moments{grid-template-columns:1fr 1fr}
+ body .gallery .moments img{aspect-ratio:1.2}
+}
 .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.2rem;border-radius:1px;
   font:600 1rem/1.2 var(--f-body);text-decoration:none;text-align:center;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .btn:active{transform:translateY(1px)}
@@ -267,15 +213,9 @@ picture{display:contents}
 .btn-primary:hover{filter:brightness(1.08)}
 .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.aside .btn-primary{margin-top:.35rem}
-.trip-contacts{display:grid;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.trip-contacts p{margin:0;color:var(--ink-soft);line-height:1.5}
-.trip-contacts a{font-weight:600;text-underline-offset:.2em}
-.micro{margin:0;font-size:.82rem;line-height:1.45;color:var(--ink-soft);text-align:center}
-.more{justify-self:center;margin-top:.35rem;font:500 .95rem/1.4 var(--f-body);color:var(--ink);text-align:center;
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--line);
-  transition:color .3s var(--ease),text-decoration-color .3s var(--ease)}
-.more:hover{color:var(--stamp);text-decoration-color:var(--stamp)}
+@media(prefers-reduced-motion:reduce){.tour-art{transition:none}}
+body .hero .btn:hover{color:#211D19}
+@media(max-width:600px){.season{padding-top:1.75rem} .route-link{padding:.69rem 0}.tour-note{margin-top:.1rem;font-size:.81rem}.tour-art{aspect-ratio:1/1.26}}
 
 /* как это было: снимки прошлых поездок, одна серия */
 .gallery{background:var(--night);color:var(--on-night);padding-block:clamp(4rem,9vw,7rem)}
@@ -421,51 +361,20 @@ footer a{color:var(--ink-soft)}
 
 JS = r"""
 (function(){
-  var DAY=864e5, now=new Date(); now.setHours(0,0,0,0);
-  function plural(n){var a=n%10,b=n%100;if(a===1&&b!==11)return 'день';if(a>=2&&a<=4&&(b<10||b>=20))return 'дня';return 'дней';}
-  var nextFound=false;
-  document.querySelectorAll('.trip').forEach(function(t){
-    var s=new Date(t.dataset.start+'T00:00:00'), e=new Date(t.dataset.end+'T00:00:00');
-    var badge=t.querySelector('.status'), link=document.querySelector('.tripnav a[href="#'+t.id+'"]');
-    if(!badge||isNaN(s))return;
-    if(now>e){badge.textContent='Состоялось';badge.hidden=false;if(link)link.classList.add('is-past');
-      var f=t.querySelector('.flag'); if(f)f.hidden=true;
-      var row=document.querySelector('.season-list a[href="#'+t.id+'"]'); if(row)row.parentNode.classList.add('is-past'); return;}
-    if(now>=s){badge.textContent='Идёт сейчас';badge.hidden=false;nextFound=true;return;}
-    if(!nextFound){var d=Math.round((s-now)/DAY);badge.textContent='Старт через '+d+' '+plural(d);badge.hidden=false;nextFound=true;}
+  var cards=document.querySelectorAll('.route-link');
+  function select(el){cards.forEach(function(a){a.classList.toggle('is-chosen',a===el)})}
+  cards.forEach(function(a){
+    a.addEventListener('mouseenter',function(){select(a)});
+    a.addEventListener('focus',function(){select(a)});
   });
-
-  // Один тег оставляет в списке подходящие поездки, повторное нажатие показывает все
-  var tags=document.querySelectorAll('.tag'), rows=document.querySelectorAll('.season-list li');
-  var empty=document.querySelector('.season-empty');
-  tags.forEach(function(tg){tg.addEventListener('click',function(){
-    var on=tg.getAttribute('aria-pressed')!=='true';
-    tags.forEach(function(x){x.setAttribute('aria-pressed','false');});
-    if(on)tg.setAttribute('aria-pressed','true');
-    rows.forEach(function(li){li.hidden=on&&li.dataset.moods.split(' ').indexOf(tg.dataset.mood)<0;});
-    empty.hidden=Array.from(rows).some(function(li){return !li.hidden&&!li.classList.contains('is-past');});
-  });});
-
+  var motion=matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 960px)');
+  var cover=document.querySelector('.feature img'),tick=false;
+  if(cover)window.addEventListener('scroll',function(){
+    if(!tick&&motion.matches&&scrollY<1200){tick=true;requestAnimationFrame(function(){
+      cover.style.setProperty('--shift',Math.min(scrollY*.046,28)+'px');tick=false
+    })}
+  },{passive:true});
   if(!('IntersectionObserver' in window))return;
-  var smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // строка поездок видна, пока главы пересекают верх экрана; текущая глава подсвечена
-  var nav=document.querySelector('.tripnav'), trips=document.querySelector('.trips');
-  if(nav&&trips){
-    var row=nav.querySelector('.tripnav-in');
-    new IntersectionObserver(function(es){nav.classList.toggle('is-on',es[0].isIntersecting);},{rootMargin:'0px 0px -99% 0px'}).observe(trips);
-    var current=new IntersectionObserver(function(es){es.forEach(function(en){
-      if(!en.isIntersecting)return;
-      row.querySelectorAll('a').forEach(function(a){
-        if(a.getAttribute('href')!=='#'+en.target.id){a.removeAttribute('aria-current');return;}
-        a.setAttribute('aria-current','true');
-        var r=a.getBoundingClientRect(), b=row.getBoundingClientRect();
-        if(r.left<b.left||r.right>b.right)row.scrollTo({left:row.scrollLeft+r.left-b.left-(b.width-r.width)/2,behavior:smooth?'smooth':'auto'});
-      });
-    });},{rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('.trip').forEach(function(t){current.observe(t);});
-  }
-
   // плашка «Помочь с выбором»: первый экран уже прокручен, а до контактов ещё не дошли
   var dock=document.querySelector('.dock'), hero=document.querySelector('.masthead'), contact=document.querySelector('.contact');
   if(dock&&hero&&contact){
@@ -479,9 +388,6 @@ JS = r"""
 """
 
 e = html.escape
-STATE = {"sold": "продано", "now": "сейчас", "next": "потом", "option": ""}
-
-
 def seats_word(n):
     a, b = n % 10, n % 100
     if a == 1 and b != 11:
@@ -493,12 +399,6 @@ def seats_word(n):
 
 def tg(text):
     return f"https://t.me/{META['telegram']}?text={quote(text)}"
-
-
-def tg_book(t):
-    if t.get("waitlist"):
-        return tg(f"Здравствуйте! Хочу в лист ожидания: {t['name']}, «{t['project']}», {t['dates']}.")
-    return tg(f"Здравствуйте! Хочу забронировать место: {t['name']}, «{t['project']}», {t['dates']}.")
 
 
 def lines(text):
@@ -548,64 +448,6 @@ def image_css():
     return "\n".join(f'.t-{t["id"]}{{--pos:{t["pos"]}}}' for t in TOURS)
 
 
-def render_photo(t, src, inline):
-    # Все главы ниже первого экрана, поэтому грузятся по мере прокрутки.
-    # На узком экране вертикальный кадр 800/1200, на широком полное фото 1440/2400: браузер берёт по плотности экрана.
-    i = t["id"]
-    attrs = f'class="photo" alt="{e(t["alt"])}" loading="lazy" decoding="async"'
-    if inline:
-        return f'<img src="{src(variant(i, 1440))}" {attrs}>'
-
-    tall = webp_variants(i, (800, 1200))
-    wide = webp_variants(i, (1440, 2400))
-    sources = webp_source(src, tall, "100vw", "(max-width:599px)")
-    sources += webp_source(src, wide, "(max-width:1600px) 100vw, 1600px")
-    return f'<picture>{sources}<img src="{src(i + ".jpg")}" {attrs}></picture>'
-
-
-def is_last(t):
-    s = t.get("seats")
-    return bool(s) and s["left"] == 1 and not s.get("of")
-
-
-def render_seats(t):
-    s = t.get("seats")
-    if not s:
-        c = t.get("callout")
-        if not c:
-            return ""
-        note = f'<span class="seats-note">{e(c["text"])}</span>' if c.get("text") else ""
-        return f'<div class="seats"><strong>{e(c["title"])}</strong>{note}</div>'
-    if t.get("waitlist"):
-        W = C["waitlist"]
-        return f'<div class="seats"><strong>{e(W["title"])}</strong></div>'
-    left, total, of = s["left"], s.get("total"), s.get("of", "")
-    word = seats_word(left)
-    # of: «по ранней цене», «по 4 100 €»: с ним «По ранней цене осталось 1 место из 5»
-    lead = f"{of[:1].upper()}{of[1:]} осталось" if of else "Осталось"
-    if total:
-        label = f"{lead} {left} {word} из {total}"
-        dots = "".join('<span class="dot free"></span>' if i >= total - left else '<span class="dot"></span>'
-                       for i in range(total))
-        meter = f'<span class="dots" aria-hidden="true">{dots}</span>'
-    else:
-        label = f"Осталось {left} {word}"
-        meter = ""
-    if is_last(t):
-        return f'<div class="seats is-last">{meter}<strong>Последнее место</strong><span class="seats-note">{e(label)}</span></div>'
-    return f'<div class="seats">{meter}<strong>{e(label)}</strong></div>'
-
-
-def render_ladder(t):
-    rows = []
-    for tier in t["tiers"]:
-        st = tier.get("state", "")
-        rows.append(f'<li class="tier is-{st}"><span class="tier-price">{e(tier["price"])}</span>'
-                    f'<span class="tier-label">{e(tier["label"])}</span>'
-                    f'<span class="tier-state">{STATE.get(st, "")}</span></li>')
-    return f'<p class="aside-label">Стоимость</p><ol class="ladder">{"".join(rows)}</ol>'
-
-
 def render_gallery(src, inline):
     g = C.get("gallery")
     if not g or not g["items"]:
@@ -627,29 +469,10 @@ def render_gallery(src, inline):
     return f"""<section class="gallery" id="moments" aria-labelledby="moments-title">
   <div class="wrap">
     <h2 id="moments-title">{e(g["title"])}</h2>
-    <div class="moments">{"".join(figs)}</div>
+    <div class="moments">{"".join(figs[:4])}</div>
+    <details class="more-photos"><summary>Ещё фотографии из поездок</summary><div class="moments">{"".join(figs[4:])}</div></details>
   </div>
 </section>"""
-
-
-def season_price(t):
-    current = [tier["price"] for tier in t["tiers"] if tier.get("state") == "now"]
-    prices = current or [tier["price"] for tier in t["tiers"] if tier.get("state") == "option"]
-    if len(prices) == 1:
-        return prices[0]
-    if not prices:
-        return ""
-    values = []
-    for price in prices:
-        parts = price.rsplit(maxsplit=1)
-        if len(parts) != 2:
-            return ""
-        amount, currency = parts
-        digits = "".join(amount.split())
-        if not digits.isdecimal():
-            return ""
-        values.append((int(digits), currency, price))
-    return f"от {min(values)[2]}" if len({v[1] for v in values}) == 1 else ""
 
 
 def render_closed(t):
@@ -661,40 +484,35 @@ def render_closed(t):
 
 
 def render_season(src, inline):
-    S = C["season"]
-    tags = "".join(f'<button type="button" class="tag" data-mood="{x["id"]}" aria-pressed="false">{e(x["label"])}</button>'
-                   for x in S.get("tags", []))
     rows = []
-    for i, t in enumerate(sorted(TOURS, key=lambda t: t["start"])):
-        wide_card = i < 2 or (i >= 5 and i >= len(TOURS) - 2)
-        column_sizes = "46vw, 560px" if wide_card else "31vw, 370px"
-        card_sizes = f"(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) {column_sizes}"
-        attrs = 'alt="" loading="lazy" decoding="async" width="960" height="600"'
-        pic = variants(src, f'{t["id"]}-card', (480, 960), card_sizes, attrs, inline, t["id"])
-        price = season_price(t)
-        price_label = f'<span class="se-price">{e(price)}</span>' if price else ""
-        status = "Лист ожидания" if t.get("waitlist") else t.get("hot", "")
-        status_label = f'<span class="se-what">{e(status)}</span>' if status and status != "Запись открыта" else ""
-        rows.append(f'''<li data-moods="{" ".join(t.get("moods", []))}">
-  <a href="#{t["id"]}">
-    <div class="season-card-media t-{t["id"]}">{pic}</div>
-    <div class="season-card-meta"><span class="se-dates">{e(t["dates"])}</span>{price_label}</div>
-    <h3>{e(t["name"])}</h3>
-    <span class="se-project">{e(t["project"])}</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span>{status_label}</span>
-  </a>
-</li>''')
-    flt = (f'<div class="season-filter" role="group" aria-label="{e(S["filter"])}">{tags}</div>'
-           if tags else "")
+    for i, t in enumerate(sorted(TOURS,key=lambda t:t["start"])):
+        p = t["offer"]
+        n = p.get("earlyRemaining")
+        amount = p.get("price") or p.get("van") or (p["early"] if n else p["standard"])
+        price = f"{amount:,} €".replace(",", " ")
+        if "van" in p or n:
+            price = "от " + price
+        count = p.get("remaining")
+        status = ""
+        if count is not None:
+            status = f"Осталось {count} {seats_word(count)}" if count else "Мест нет"
+        elif n == 1:
+            status = "1 место по ранней цене" if t["id"]!="tibet" else f"1 место по {price[3:]}"
+        dates = t["dates"].replace(" 2027", "")
+        pic = variants(src, t["id"]+"-card", (480,960), "(max-width:939px) 140px, 560px",
+            'alt="" loading="lazy" decoding="async" width="960" height="600"',inline,t["id"])
+        rows.append(f"""<li id="{t['id']}" class="t-{t['id']}"><a class="route-link{' is-chosen' if not i else ''}" href="{e(t['url'].rstrip('/'))}/">
+          <span class="tour-art">{pic}</span>
+          <span class="offer-line"><span>{e(dates)}</span><strong data-price>{e(price)}</strong></span>
+          <h3>{e(t["display"])}</h3>
+          <span class="tour-brief">{e(t["short"])}</span>
+          <span class="tour-note" data-availability>{e(status)}</span>
+        </a></li>""")
     return f"""<section class="wrap season" id="season" aria-labelledby="season-title">
-  <div class="season-head">
-    <h2 id="season-title">{e(S["title"])}</h2>
-    {flt}
-  </div>
-  <ul class="season-list" aria-live="polite">{"".join(rows)}</ul>
-  <p class="season-empty" role="status"{' hidden' if rows else ''}>По этому направлению пока нет поездок.</p>
-  {"".join(render_closed(t) for t in VISIBLE if t.get("closed"))}
-</section>"""
+      <h2 id="season-title">{e(C["season"]["title"])}</h2>
+      <ul class="season-list">{"".join(rows)}</ul>
+      {"".join(render_closed(t) for t in VISIBLE if t.get("closed"))}
+    </section>"""
 
 
 def render_principles():
@@ -775,27 +593,27 @@ def render_about(src, inline):
         attrs = f'alt="{e(x["name"])}" width="800" height="1000" loading="lazy" decoding="async"'
         pic = variants(src, x["img"], (400, 800), "(max-width:599px) 100vw, (max-width:979px) 50vw, 380px", attrs, inline)
         team.append(f'<article class="person">{pic}<h3>{e(x["name"])}</h3>'
-                    f'<p class="role">{e(x["role"])}</p><p>{e(x["bio"])}</p></article>')
+                    f'<p class="role">{e(x["role"])}</p><details><summary>Подробнее</summary><p>{e(x["bio"])}</p></details></article>')
     guests = f'\n    <p class="guests">{e(a["guests"])}</p>' if a.get("guests") else ""
     private_tour = a["privateTour"]
     return f"""<section class="wrap about" id="about" aria-labelledby="about-title">
   <div class="about-head">
-    <ul class="stats">{"".join(f'<li><b>{e(x["num"])}</b><span>{e(x["label"])}</span></li>' for x in a["stats"])}</ul>
+
     <div class="about-text">
       <h2 id="about-title">{e(a["title"])}</h2>
       {paras}
-      <ul class="places" aria-label="Где мы бывали">{places}</ul>
+
     </div>
   </div>
   <div>
-    <h3 class="sub">Команда</h3>
+    
     <div class="team">{"".join(team)}</div>{guests}
   </div>
-  <section class="about-text private-tour" id="private-tour" aria-labelledby="private-tour-title">
+  <details class="optional" id="custom"><summary>Организовать поездку для своей компании</summary><section class="about-text private-tour" id="private-tour" aria-labelledby="private-tour-title">
     <h2 id="private-tour-title">{e(private_tour["title"])}</h2>
     <p>{e(private_tour["text"])}</p>
     <a class="btn btn-primary" href="{tg(private_tour["message"])}" target="_blank" rel="noopener">{e(private_tour["button"])}</a>
-  </section>
+  </section></details>
 </section>"""
 
 
@@ -844,64 +662,8 @@ def render_brand(link=False):
             f'<small>{e(C["brandSub"])}</small></{end}>')
 
 
-def render_trip_contacts(t):
-    handle = t.get("practiceContact")
-    if not handle:
-        return ""
-    message = quote(f"Здравствуйте, Илья! Хочу обсудить поездку «{t['project']}» и договориться о коротком звонке.")
-    return f'''
-        <div class="trip-contacts" aria-label="Контакты по поездке">
-          <p>Маршрут, билеты и бронь: <a href="{e(tg_book(t))}" target="_blank" rel="noopener">написать Андрею</a>.</p>
-          <p>Сомневаетесь, подойдёт ли вам маршрут по нагрузке, уровню практики или самочувствию? <a href="https://t.me/{e(handle)}?text={e(message)}" target="_blank" rel="noopener">Напишите Илье Баринову</a> и договоритесь о 10-минутном созвоне.</p>
-        </div>'''
-
-
 def render_body(src, inline=False):
     H = C["hero"]
-    nav_links = "".join(f'<a href="#{t["id"]}">{e(t["name"])} <small>{e(t["monthFull"])}</small></a>' for t in TOURS)
-
-    trips = []
-    for t in TOURS:
-        facts = [("Даты", e(t["dates"])), ("Длительность", e(t["days"])), ("Ведут", e(t["leaders"]))]
-        if t["group"]:
-            facts.append(("Группа", e(t["group"])))
-        dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
-        flag = (f'<span class="flag{" is-last" if is_last(t) else ""}">{e(t["urgency"])}</span>'
-                if t.get("urgency") else "")
-        book = "Забронировать место"
-        micro = ""
-        if t.get("waitlist"):
-            book = C["waitlist"]["button"]
-        else:
-            deposit = f' {e(t["deposit"])}' if t.get("deposit") else ""
-            micro = f'\n        <p class="micro">Место закрепляет предоплата{deposit}.</p>'
-        seats = render_seats(t)
-        seats_row = f"\n        {seats}" if seats else ""
-        trips.append(f"""
-  <article class="trip t-{t['id']}" id="{t['id']}" data-start="{t['start']}" data-end="{t['end']}">
-    <a class="trip-photo" href="{e(t['url'])}" target="_blank" rel="noopener" aria-label="{e(t['name'])}: открыть сайт поездки">
-      {render_photo(t, src, inline)}
-      <span class="badges"><span class="stamp">{e(t['dates'])}</span><span class="chips">{flag}<span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">{e(t['kicker'])}</span>
-        <h2>{e(t['name'])}</h2>
-        <span class="project">«{e(t['project'])}»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">{e(t['route'])}</p>
-      <div class="trip-main">
-        <p class="trip-text">{e(t['text'])}</p>
-        <dl class="facts">{dl}</dl>
-      </div>
-      <div class="aside">{seats_row}
-        {render_ladder(t)}
-        <a class="btn btn-primary" href="{e(tg_book(t))}" target="_blank" rel="noopener">{e(book)}</a>{micro}
-        <a class="more" href="{e(t['url'])}" target="_blank" rel="noopener">{e(C['tripLink'])} · {e(t['domain'])} <span aria-hidden="true">↗</span></a>{render_trip_contacts(t)}
-      </div>
-    </div>
-  </article>""")
-
     credits = "; ".join(
         f'{e(c["what"])}: <a href="{e(c["source"])}" target="_blank" rel="noopener">{e(c["author"])}</a>, '
         f'<a href="{e(c["licenseUrl"])}" target="_blank" rel="noopener">{e(c["license"])}</a>'
@@ -922,41 +684,32 @@ def render_body(src, inline=False):
   <div class="feature">
     {render_cover(src, H["cover"], inline)}
     <header class="hero">
-      <p class="eyebrow">{e(H["eyebrow"])}</p>
       <h1>{" ".join(f'<span class="ln">{e(x)}</span>' for x in H["title"].splitlines())}</h1>
       <p class="lead">{e(H["lead"])}</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#season">Посмотреть поездки</a>
-        <a class="hero-consult" href="{choose}" target="_blank" rel="noopener">Спросить Андрея</a>
+        <a class="btn btn-primary" href="#season">Выбрать путешествие</a>
+        <a class="hero-consult" href="{choose}" target="_blank" rel="noopener">Обсудить с Андреем</a>
       </div>
     </header>
     <p class="cover-caption">{e(H["cover"]["caption"])}</p>
   </div>
 </div>
 
+<main id="trips">
 {render_season(src, inline)}
-
-{render_meaning(src, inline)}
-
-<nav class="tripnav" aria-label="{e(C["tripNav"])}"><div class="wrap tripnav-in">{nav_links}</div></nav>
-
-<main class="trips" id="trips">{''.join(trips)}
-</main>
-
-{render_gallery(src, inline)}
-
 {render_about(src, inline)}
-
-{render_principles()}
-
+<details class="optional wrap"><summary>Почему «Шуньята»</summary>{render_meaning(src, inline)}</details>
+<details class="optional wrap"><summary>Как мы путешествуем</summary>{render_principles()}</details>
+{render_gallery(src, inline)}
 {render_reviews(src)}
 
 {render_faq()}
 
 {render_contact(src, inline, choose, handle)}
+</main>
 
 <footer class="wrap">
-  <span>{e(C["brandSub"])} {e(C["brand"])} · Андрей Баранов · 2026–2027. Места и цены на {e(META.get('updated', ''))}.</span>
+  <span>{e(C["brandSub"])} {e(C["brand"])} · Андрей Баранов · 2026–2027. Места и цены на <time id="as-of" datetime="{CATALOG['asOf']}">{e(META["updated"])}</time>.</span>
   <span>Фото с Wikimedia Commons, кадрировано: {credits}. Остальные снимки из материалов поездок.</span>
 </footer>
 
@@ -1001,6 +754,10 @@ def build(inline_out=None):
     og_ver = hashlib.sha1((IMG / "og.jpg").read_bytes()).hexdigest()[:8]
     og_img = f"{site}/img/og.jpg?v={og_ver}" if site else "img/og.jpg"
 
+    graph = {"@context":"https://schema.org","@graph":[
+        {"@type":"Organization","@id":site+"/#club","name":"Клуб путешествий «Шуньята»","url":site+"/","logo":site+"/apple-touch-icon.png"},
+        {"@type":"ItemList","name":C["season"]["title"],"itemListElement":[
+            {"@type":"ListItem","position":i,"name":t["display"]+" · "+t["project"],"url":t['url'].rstrip('/')+'/'} for i,t in enumerate(TOURS,1)]}]}
     def head(title, robots=""):
         return f"""<!doctype html>
 <html lang="ru">
@@ -1025,6 +782,8 @@ def build(inline_out=None):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(C['og']['alt'])}">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(graph,ensure_ascii=False)}</script>
+<script defer src="/club-v1.js" data-trip="club"></script>
 {fonts}
 {style}
 </head>
