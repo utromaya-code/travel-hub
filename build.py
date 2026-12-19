@@ -6,6 +6,8 @@
 
 Места, цены и ранние тарифы меняются в content.json:
   seats   {"left": осталось, "total": всего или null, "of": "по ранней цене", "по 4 100 €" или ""}
+  hidden true: не показывать поездку и подписи её фото на сайте
+  closed {"title", "text", необязательно "link" и "label"}: вместо продажи короткая заметка под каталогом
   waitlist true: мест нет, кнопка «Записаться в лист ожидания» (тексты в waitlist), seats.left 0
   tiers   ступени цены, state: sold (продано) / now (сейчас) / next (потом) / option (вариант)
   callout {"title", "text"} плашка в правой колонке с необязательной подписью
@@ -39,7 +41,8 @@ META = C["meta"]
 # Прошедшие поездки (end раньше дня сборки) на сайт не попадают: записаться на них уже нельзя.
 # Между сборками скрипт на странице помечает их «Состоялось» и убирает из «Поездок по месяцам».
 TODAY = date.today().isoformat()
-TOURS = [t for t in C["tours"] if t["end"] >= TODAY]
+VISIBLE = [t for t in C["tours"] if t["end"] >= TODAY and not t.get("hidden")]
+TOURS = [t for t in VISIBLE if not t.get("closed")]
 
 
 FONT_FACES = """
@@ -174,6 +177,10 @@ picture{display:contents}
 .se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
 .season-list a:hover .se-action{text-decoration-color:currentColor}
 .se-what{font-weight:500;color:var(--stamp)}
+.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
+.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.closed-note p{margin:0;color:var(--ink-soft)}
+.closed-note a{color:var(--stamp);text-underline-offset:.2em}
 .season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
 @media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){
@@ -645,6 +652,14 @@ def season_price(t):
     return f"от {min(values)[2]}" if len({v[1] for v in values}) == 1 else ""
 
 
+def render_closed(t):
+    note = t["closed"]
+    link = (f' <a href="{e(note["link"])}" target="_blank" rel="noopener">{e(note["label"])}</a>'
+            if note.get("link") else "")
+    return (f'<aside class="closed-note" id="{e(t["id"])}"><h3>{e(note["title"])}</h3>'
+            f'<p>{e(note["text"])}{link}</p></aside>')
+
+
 def render_season(src, inline):
     S = C["season"]
     tags = "".join(f'<button type="button" class="tag" data-mood="{x["id"]}" aria-pressed="false">{e(x["label"])}</button>'
@@ -678,6 +693,7 @@ def render_season(src, inline):
   </div>
   <ul class="season-list" aria-live="polite">{"".join(rows)}</ul>
   <p class="season-empty" role="status"{' hidden' if rows else ''}>По этому направлению пока нет поездок.</p>
+  {"".join(render_closed(t) for t in VISIBLE if t.get("closed"))}
 </section>"""
 
 
@@ -889,7 +905,7 @@ def render_body(src, inline=False):
     credits = "; ".join(
         f'{e(c["what"])}: <a href="{e(c["source"])}" target="_blank" rel="noopener">{e(c["author"])}</a>, '
         f'<a href="{e(c["licenseUrl"])}" target="_blank" rel="noopener">{e(c["license"])}</a>'
-        for c in C["credits"])
+        for c in C["credits"] if not c.get("trip") or c["trip"] in {t["id"] for t in TOURS})
 
     handle = META["telegram"]
     choose = e(tg(H["ctaMessage"]))

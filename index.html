@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Клуб путешествий Шуньята · сезон 2026–2027</title>
-<meta name="description" content="Клуб путешествий «Шуньята». Авторские поездки небольшими группами. Сезон 2026–2027: Патагония, Бали, Камбоджа, Ко Ронг, Китай, Канченджанга и Тибет.">
+<meta name="description" content="Авторские путешествия с практиками в небольших группах. Камбоджа, ретрит на Ко Ронге, Китай, трек к Канченджанге в Непале и кора вокруг Кайласа в Тибете. Даты и цены на 2027 год.">
 <link rel="canonical" href="https://shunyata-club.ru/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://shunyata-club.ru/">
 <meta property="og:title" content="Клуб путешествий Шуньята · сезон 2026–2027">
-<meta property="og:description" content="Клуб путешествий «Шуньята». Авторские поездки небольшими группами. Сезон 2026–2027: Патагония, Бали, Камбоджа, Ко Ронг, Китай, Канченджанга и Тибет.">
+<meta property="og:description" content="Авторские путешествия с практиками в небольших группах. Камбоджа, ретрит на Ко Ронге, Китай, трек к Канченджанге в Непале и кора вокруг Кайласа в Тибете. Даты и цены на 2027 год.">
 <meta property="og:image" content="https://shunyata-club.ru/img/og.jpg?v=a2938961">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -152,6 +152,10 @@ picture{display:contents}
 .se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
 .season-list a:hover .se-action{text-decoration-color:currentColor}
 .se-what{font-weight:500;color:var(--stamp)}
+.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
+.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.closed-note p{margin:0;color:var(--ink-soft)}
+.closed-note a{color:var(--stamp);text-underline-offset:.2em}
 .season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
 @media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){
@@ -388,8 +392,6 @@ footer a{color:var(--ink-soft)}
   .btn:active{transform:none}
 }
 
-.t-patagonia{--pos:30% 50%}
-.t-bali{--pos:50% 55%}
 .t-cambodia{--pos:50% 55%}
 .t-kohrong{--pos:68% 50%}
 .t-china{--pos:72% 50%}
@@ -414,7 +416,7 @@ footer a{color:var(--ink-soft)}
     <header class="hero">
       <p class="eyebrow">Сезон 2026–2027</p>
       <h1><span class="ln">Путешествия</span> <span class="ln">в глубину</span></h1>
-      <p class="lead">Авторские путешествия небольшими группами. Кора вокруг Кайласа, ночной подъём на Батур, дороги от Ангкора до моря.</p>
+      <p class="lead">Путешествуем небольшими группами. Идём к Канченджанге в Непале, проходим кору вокруг Кайласа и занимаемся йогой у моря в Камбодже.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#season">Посмотреть поездки</a>
         <a class="hero-consult" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Спросить Андрея</a>
@@ -429,25 +431,9 @@ footer a{color:var(--ink-soft)}
     <h2 id="season-title">Поездки сезона</h2>
     <div class="season-filter" role="group" aria-label="Что вам интересно"><button type="button" class="tag" data-mood="mountains" aria-pressed="false">горы</button><button type="button" class="tag" data-mood="sea" aria-pressed="false">море</button><button type="button" class="tag" data-mood="practice" aria-pressed="false">йога и практики</button><button type="button" class="tag" data-mood="culture" aria-pressed="false">храмы и культура</button><button type="button" class="tag" data-mood="moto" aria-pressed="false">мотоциклы</button></div>
   </div>
-  <ul class="season-list" aria-live="polite"><li data-moods="mountains">
-  <a href="#patagonia">
-    <div class="season-card-media t-patagonia"><picture><source srcset="img/patagonia-card-480.webp 480w, img/patagonia-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/patagonia.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">3–15 января 2027</span><span class="se-price">4 500 €</span></div>
-    <h3>Патагония</h3>
-    <span class="se-project">Край земли</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span><span class="se-what">Освободилось два места</span></span>
-  </a>
-</li><li data-moods="sea practice">
-  <a href="#bali">
-    <div class="season-card-media t-bali"><picture><source srcset="img/bali-card-480.webp 480w, img/bali-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/bali.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
-    <div class="season-card-meta"><span class="se-dates">12–22 февраля 2027</span><span class="se-price">2 400 €</span></div>
-    <h3>Бали</h3>
-    <span class="se-project">Соль. Рис. Тишина.</span>
-    <span class="season-card-foot"><span class="se-action">Программа</span><span class="se-what">Регистрация по ранней цене</span></span>
-  </a>
-</li><li data-moods="moto culture">
+  <ul class="season-list" aria-live="polite"><li data-moods="moto culture">
   <a href="#cambodia">
-    <div class="season-card-media t-cambodia"><picture><source srcset="img/cambodia-card-480.webp 480w, img/cambodia-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/cambodia.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
+    <div class="season-card-media t-cambodia"><picture><source srcset="img/cambodia-card-480.webp 480w, img/cambodia-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/cambodia.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
     <div class="season-card-meta"><span class="se-dates">26 февраля – 8 марта 2027</span><span class="se-price">от 2 000 €</span></div>
     <h3>Камбоджа</h3>
     <span class="se-project">Дорога на юг</span>
@@ -455,7 +441,7 @@ footer a{color:var(--ink-soft)}
   </a>
 </li><li data-moods="sea practice">
   <a href="#kohrong">
-    <div class="season-card-media t-kohrong"><picture><source srcset="img/kohrong-card-480.webp 480w, img/kohrong-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/kohrong.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
+    <div class="season-card-media t-kohrong"><picture><source srcset="img/kohrong-card-480.webp 480w, img/kohrong-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/kohrong.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
     <div class="season-card-meta"><span class="se-dates">8–15 марта 2027</span><span class="se-price">1 000 €</span></div>
     <h3>Ко Ронг</h3>
     <span class="se-project">Ретрит на острове</span>
@@ -471,7 +457,7 @@ footer a{color:var(--ink-soft)}
   </a>
 </li><li data-moods="mountains">
   <a href="#kanchenjunga">
-    <div class="season-card-media t-kanchenjunga"><picture><source srcset="img/kanchenjunga-card-480.webp 480w, img/kanchenjunga-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/kanchenjunga.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
+    <div class="season-card-media t-kanchenjunga"><picture><source srcset="img/kanchenjunga-card-480.webp 480w, img/kanchenjunga-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/kanchenjunga.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
     <div class="season-card-meta"><span class="se-dates">5–20 апреля 2027</span><span class="se-price">2 200 €</span></div>
     <h3>Канченджанга</h3>
     <span class="se-project">Пять сокровищ снегов</span>
@@ -479,7 +465,7 @@ footer a{color:var(--ink-soft)}
   </a>
 </li><li data-moods="mountains culture practice">
   <a href="#tibet">
-    <div class="season-card-media t-tibet"><picture><source srcset="img/tibet-card-480.webp 480w, img/tibet-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 46vw, 560px" type="image/webp"><img src="img/tibet.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
+    <div class="season-card-media t-tibet"><picture><source srcset="img/tibet-card-480.webp 480w, img/tibet-card-960.webp 960w" sizes="(max-width:619px) 92vw, (max-width:999px) 46vw, (max-width:1239px) 31vw, 370px" type="image/webp"><img src="img/tibet.jpg" alt="" loading="lazy" decoding="async" width="960" height="600"></picture></div>
     <div class="season-card-meta"><span class="se-dates">12–29 августа 2027</span><span class="se-price">4 100 €</span></div>
     <h3>Тибет</h3>
     <span class="se-project">Путь к Кайласу</span>
@@ -487,6 +473,7 @@ footer a{color:var(--ink-soft)}
   </a>
 </li></ul>
   <p class="season-empty" role="status" hidden>По этому направлению пока нет поездок.</p>
+  <aside class="closed-note" id="patagonia"><h3>Патагония в январе</h3><p>Группа набрана, мест нет. Фотоотчёты из поездки опубликуем в соцсетях клуба.</p></aside>
 </section>
 
 <section class="wrap meaning" id="shunyata" aria-labelledby="meaning-title">
@@ -497,59 +484,9 @@ footer a{color:var(--ink-soft)}
   <figure><div class="meaning-photo" style="--rx:48.3%;--ry:20%;--rd:24%"><picture><source srcset="img/moment-himalaya-sunrise-360.webp 360w, img/moment-himalaya-sunrise-640.webp 640w, img/moment-himalaya-sunrise-960.webp 960w" sizes="(max-width:979px) 100vw, 680px" type="image/webp"><img src="img/moment-himalaya-sunrise.jpg" alt="Группа на утренней практике на рассвете, руки подняты к солнцу над гималайской долиной" width="960" height="640" loading="lazy" decoding="async"></picture><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg></div><figcaption>Рассвет в Гималаях</figcaption></figure>
 </section>
 
-<nav class="tripnav" aria-label="Поездки сезона"><div class="wrap tripnav-in"><a href="#patagonia">Патагония <small>январь</small></a><a href="#bali">Бали <small>февраль</small></a><a href="#cambodia">Камбоджа <small>февраль</small></a><a href="#kohrong">Ко Ронг <small>март</small></a><a href="#china">Китай <small>март</small></a><a href="#kanchenjunga">Канченджанга <small>апрель</small></a><a href="#tibet">Тибет <small>август</small></a></div></nav>
+<nav class="tripnav" aria-label="Поездки сезона"><div class="wrap tripnav-in"><a href="#cambodia">Камбоджа <small>февраль</small></a><a href="#kohrong">Ко Ронг <small>март</small></a><a href="#china">Китай <small>март</small></a><a href="#kanchenjunga">Канченджанга <small>апрель</small></a><a href="#tibet">Тибет <small>август</small></a></div></nav>
 
 <main class="trips" id="trips">
-  <article class="trip t-patagonia" id="patagonia" data-start="2027-01-03" data-end="2027-01-15">
-    <a class="trip-photo" href="https://patagonya.ru" target="_blank" rel="noopener" aria-label="Патагония: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/patagonia-800.webp 800w, img/patagonia-1200.webp 1200w" sizes="100vw" type="image/webp"><source srcset="img/patagonia-1440.webp 1440w, img/patagonia-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/patagonia.jpg" class="photo" alt="Рассвет над Фицроем и его отражение в горном озере" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">3–15 января 2027</span><span class="chips"><span class="flag">Освободилось два места</span><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Треккинг</span>
-        <h2>Патагония</h2>
-        <span class="project">«Край земли»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Эль-Калафате → Эль-Чальтен → Торрес-дель-Пайне → Ушуая</p>
-      <div class="trip-main">
-        <p class="trip-text">Гранитный Фицрой, который краснеет на рассвете, башни Торрес-дель-Пайне, ледник Перито-Морено с воды и канал Бигль с пингвинами. Чистый треккинг без практик: горы, ветер и дорога. Живём в отелях и на эстансиях.</p>
-        <dl class="facts"><dt>Даты</dt><dd>3–15 января 2027</dd><dt>Длительность</dt><dd>12 дней</dd><dt>Ведут</dt><dd>Леонид Кутузов, Андрей Баранов</dd></dl>
-      </div>
-      <div class="aside">
-        <div class="seats"><strong>Осталось 2 места</strong></div>
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-option"><span class="tier-price">4 500 €</span><span class="tier-label">Двухместное размещение</span><span class="tier-state"></span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%9F%D0%B0%D1%82%D0%B0%D0%B3%D0%BE%D0%BD%D0%B8%D1%8F%2C%20%C2%AB%D0%9A%D1%80%D0%B0%D0%B9%20%D0%B7%D0%B5%D0%BC%D0%BB%D0%B8%C2%BB%2C%203%E2%80%9315%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата 2 000 €.</p>
-        <a class="more" href="https://patagonya.ru" target="_blank" rel="noopener">Программа и условия · patagonya.ru <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>
-  <article class="trip t-bali" id="bali" data-start="2027-02-12" data-end="2027-02-22">
-    <a class="trip-photo" href="https://bali-soul.ru" target="_blank" rel="noopener" aria-label="Бали: открыть сайт поездки">
-      <picture><source media="(max-width:599px)" srcset="img/bali-800.webp 800w" sizes="100vw" type="image/webp"><source srcset="img/bali-1440.webp 1440w, img/bali-2400.webp 2400w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/bali.jpg" class="photo" alt="Рисовые террасы Джатилувих у подножия гор" loading="lazy" decoding="async"></picture>
-      <span class="badges"><span class="stamp">12–22 февраля 2027</span><span class="chips"><span class="flag">Регистрация по ранней цене</span><span class="status" hidden></span></span></span>
-      <div class="cap">
-        <span class="kicker">Путешествие-практика</span>
-        <h2>Бали</h2>
-        <span class="project">«Соль. Рис. Тишина.»</span>
-      </div>
-    </a>
-    <div class="wrap trip-body">
-      <p class="route">Баланган → Убуд → Гили Мено → Санур</p>
-      <div class="trip-main">
-        <p class="trip-text">Цигун на рассвете и поющие чаши на закате. Ночной подъём на вулкан Батур к рассвету над облаками, рисовые террасы Джатилувих, вилла среди полей Убуда и два тихих дня на Гили Мено, где слышно только море.</p>
-        <dl class="facts"><dt>Даты</dt><dd>12–22 февраля 2027</dd><dt>Длительность</dt><dd>11 дней</dd><dt>Ведут</dt><dd>Илья Баринов, Вита Бузик, Андрей Баранов</dd></dl>
-      </div>
-      <div class="aside">
-        <div class="seats"><strong>Регистрация по ранней цене</strong></div>
-        <p class="aside-label">Стоимость</p><ol class="ladder"><li class="tier is-now"><span class="tier-price">2 400 €</span><span class="tier-label">Первые 5 участников</span><span class="tier-state">сейчас</span></li><li class="tier is-next"><span class="tier-price">2 700 €</span><span class="tier-label">Следующие места</span><span class="tier-state">потом</span></li></ol>
-        <a class="btn btn-primary" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%3A%20%D0%91%D0%B0%D0%BB%D0%B8%2C%20%C2%AB%D0%A1%D0%BE%D0%BB%D1%8C.%20%D0%A0%D0%B8%D1%81.%20%D0%A2%D0%B8%D1%88%D0%B8%D0%BD%D0%B0.%C2%BB%2C%2012%E2%80%9322%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027." target="_blank" rel="noopener">Забронировать место</a>
-        <p class="micro">Место закрепляет предоплата.</p>
-        <a class="more" href="https://bali-soul.ru" target="_blank" rel="noopener">Программа и условия · bali-soul.ru <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>
   <article class="trip t-cambodia" id="cambodia" data-start="2027-02-26" data-end="2027-03-08">
     <a class="trip-photo" href="https://cambodiamoto.ru" target="_blank" rel="noopener" aria-label="Камбоджа: открыть сайт поездки">
       <picture><source media="(max-width:599px)" srcset="img/cambodia-800.webp 800w" sizes="100vw" type="image/webp"><source srcset="img/cambodia-1440.webp 1440w" sizes="(max-width:1600px) 100vw, 1600px" type="image/webp"><img src="img/cambodia.jpg" class="photo" alt="Колонна мотоциклов на пыльной дороге, на горизонте башни храма" loading="lazy" decoding="async"></picture>
@@ -740,7 +677,7 @@ footer a{color:var(--ink-soft)}
 
 <footer class="wrap">
   <span>Клуб путешествий Шуньята · Андрей Баранов · 2026–2027. Места и цены на 5 ноября 2026.</span>
-  <span>Фото с Wikimedia Commons, кадрировано: Бали: <a href="https://commons.wikimedia.org/w/index.php?curid=60538665" target="_blank" rel="noopener">Putu Andika Panendra</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Шангри-Ла: <a href="https://commons.wikimedia.org/w/index.php?curid=72452742" target="_blank" rel="noopener">Luca Casartelli</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Кайлас: <a href="https://commons.wikimedia.org/wiki/File:Kailash-Tibet-27-Sept-2018.jpg" target="_blank" rel="noopener">Tibetissimo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Ко Ронг Самлоем: <a href="https://commons.wikimedia.org/wiki/File:Cambodia_island_paradise_koh_rong_sanloem.jpg" target="_blank" rel="noopener">Wikirictor</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Гималаи, обложка: <a href="https://commons.wikimedia.org/wiki/File:Gokyo_Lake,_Arakamtse,_Cholatse,_Nepal,_Himalayas.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Остальные снимки из материалов поездок.</span>
+  <span>Фото с Wikimedia Commons, кадрировано: Шангри-Ла: <a href="https://commons.wikimedia.org/w/index.php?curid=72452742" target="_blank" rel="noopener">Luca Casartelli</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Кайлас: <a href="https://commons.wikimedia.org/wiki/File:Kailash-Tibet-27-Sept-2018.jpg" target="_blank" rel="noopener">Tibetissimo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Ко Ронг Самлоем: <a href="https://commons.wikimedia.org/wiki/File:Cambodia_island_paradise_koh_rong_sanloem.jpg" target="_blank" rel="noopener">Wikirictor</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; Гималаи, обложка: <a href="https://commons.wikimedia.org/wiki/File:Gokyo_Lake,_Arakamtse,_Cholatse,_Nepal,_Himalayas.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Остальные снимки из материалов поездок.</span>
 </footer>
 
 <a class="side-cta" href="https://t.me/vsemaya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D1%83." target="_blank" rel="noopener">Подобрать поездку</a>

@@ -139,6 +139,10 @@ picture{display:contents}
 .se-action{text-decoration:underline;text-underline-offset:.27em;text-decoration-color:var(--line)}
 .season-list a:hover .se-action{text-decoration-color:currentColor}
 .se-what{font-weight:500;color:var(--stamp)}
+.closed-note{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;align-items:baseline;gap:.45rem 1.65rem;flex-wrap:wrap;scroll-margin-top:5rem}
+.closed-note h3{margin:0;font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--f-display);letter-spacing:-.03em}
+.closed-note p{margin:0;color:var(--ink-soft)}
+.closed-note a{color:var(--stamp);text-underline-offset:.2em}
 .season-empty{color:var(--ink-soft);margin:1.25rem 0 0}
 @media (min-width:620px){.season-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){
@@ -375,8 +379,6 @@ footer a{color:var(--ink-soft)}
   .btn:active{transform:none}
 }
 
-.t-patagonia{--pos:30% 50%}
-.t-bali{--pos:50% 55%}
 .t-cambodia{--pos:50% 55%}
 .t-kohrong{--pos:68% 50%}
 .t-china{--pos:72% 50%}
