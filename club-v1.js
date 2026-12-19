@@ -3,7 +3,7 @@
   'use strict';
   const page = document.currentScript.dataset.trip;
   const trip = page === 'cambodia' && /^\/retreat\/?$/.test(location.pathname) ? 'kohrong' : page;
-  if (!['/','/index.html','/retreat','/retreat/'].includes(location.pathname)) return;
+  if (!['/','/index.html','/retreat','/retreat/','/gory/','/gory/index.html'].includes(location.pathname)) return;
   const origin = 'https://shunyata-club.ru';
   const $ = sel => document.querySelector(sel);
   const all = sel => Array.from(document.querySelectorAll(sel));
@@ -127,7 +127,7 @@
   for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){
     const v=query.get(key);if(v && /^[\p{L}\p{N}_. -]{1,80}$/u.test(v))sources[key]=v;
   }
-  if(trip==='club') for(const link of all('.route-link')){
+  if(trip==='club'||trip==='guide') for(const link of all('.route-link,a[href="/gory/"],a[href="/#season"]')){
     const u=new URL(link.href);
     for(const [key,v] of Object.entries(sources)) u.searchParams.set(key,v);
     link.href=u.href;
@@ -142,7 +142,7 @@
       document.addEventListener('click',ev=>{
         const a=ev.target.closest('a');if(!a)return;
         const goal=a.matches('.route-link')?'tour_open':a.hostname==='t.me'?'telegram_click':a.hostname==='wa.me'?'whatsapp_click':['#zayavka','#club-request'].includes(a.hash)?'lead_open':'';
-        if(goal)ym(id,'reachGoal',goal,{trip,route:a.closest('li')?.id||trip});
+        if(goal)ym(id,'reachGoal',goal,{trip,route:a.closest('li,section')?.id||trip});
       });
       document.addEventListener('focusin',ev=>{
         if(!ev.target.closest('#lead-form')||document.documentElement.dataset.formStarted)return;
@@ -185,6 +185,7 @@
         if(!row||!['deposit',...required].every(k=>Number.isSafeInteger(row[k])&&row[k]>0)||row.deposit>active(row))return;
         if(![row.remaining,...(row.early?[row.earlyRemaining]:[])].every(n=>n===null||Number.isSafeInteger(n)&&n>=0))return;
       }
+      if(trip==='guide'){ analytics(cfg.metrika); return; }
       if(cfg.leadsEnabled===true){
         const s=document.createElement('script');s.src=origin+'/leads-v1.js';s.dataset.trip=trip;
         s.dataset.sources=JSON.stringify(sources);document.head.append(s);

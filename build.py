@@ -559,7 +559,10 @@ def render_faq():
     f = C.get("faq")
     if not f:
         return ""
-    items = "".join(f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in f["items"])
+    items = ""
+    for x in f["items"]:
+        link = f' <a href="{e(x["link"])}">{e(x["label"])}</a>' if x.get("link") else ""
+        items += f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}{link}</p></details>'
     return f"""<section class="wrap faq" id="faq" aria-labelledby="faq-title">
   <div class="faq-head"><h2 id="faq-title">{e(f["title"])}</h2></div>
   <div class="faq-list">{items}</div>
