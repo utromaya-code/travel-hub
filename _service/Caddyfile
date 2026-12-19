@@ -1,0 +1,15 @@
+leads.shunyata-club.ru {
+    request_body {
+        max_size 12288
+    }
+    header {
+        X-Content-Type-Options nosniff
+        X-Robots-Tag noindex
+        Referrer-Policy no-referrer
+        Cache-Control no-store
+        -Server
+    }
+    reverse_proxy inbox:8000 {
+        header_up X-Real-IP {remote_host}
+    }
+}

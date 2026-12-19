@@ -31,10 +31,11 @@
   }
   function applyPrices(cfg){
     const t=cfg.tours[trip], k=cfg.tours.kohrong;
+    const d=new Date(cfg.asOf+'T12:00:00Z');
+    const asOf=d.getUTCDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getUTCMonth()]+' '+d.getUTCFullYear();
     if(trip==='club'){
-      const d=new Date(cfg.asOf+'T12:00:00Z');
       $('#as-of').dateTime=cfg.asOf;
-      set($('#as-of'), d.getUTCDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getUTCMonth()]+' '+d.getUTCFullYear());
+      set($('#as-of'), asOf);
       for(const row of all('.season-list li')){
         const p=cfg.tours[row.id]; if(!p)continue;
         set(row.querySelector('[data-price]'),(early(p)||p.van?'от ':'')+eur(active(p)));
@@ -43,6 +44,14 @@
       return;
     }
     const price=active(t), available=early(t);
+    const heading=$('#stoimost h2, #price h2');
+    if(heading && !$('#club-as-of')){
+      const stamp=document.createElement('time');
+      stamp.id='club-as-of';stamp.dateTime=cfg.asOf;
+      stamp.style.cssText='display:block;margin:12px 0 20px;font:400 14px/1.45 system-ui;color:inherit;letter-spacing:normal;text-transform:none';
+      stamp.textContent='Цены и места на '+asOf;
+      heading.after(stamp);
+    }
     if(trip==='kanchenjunga'){
       const vals={priceEarly:price,priceRegular:t.standard,spotsLeft:t.earlyRemaining,deposit:t.deposit};
       for(const [key,value] of Object.entries(vals))write('[data-cfg="'+key+'"]',money(value));
@@ -132,8 +141,13 @@
       ym(id,'init',{clickmap:false,trackLinks:false,webvisor:false,accurateTrackBounce:true,params:{trip}});
       document.addEventListener('click',ev=>{
         const a=ev.target.closest('a');if(!a)return;
-        const goal=a.matches('.route-link')?'tour_open':a.hostname==='t.me'?'telegram_click':a.hostname==='wa.me'?'whatsapp_click':a.hash==='#zayavka'?'lead_open':'';
+        const goal=a.matches('.route-link')?'tour_open':a.hostname==='t.me'?'telegram_click':a.hostname==='wa.me'?'whatsapp_click':['#zayavka','#club-request'].includes(a.hash)?'lead_open':'';
         if(goal)ym(id,'reachGoal',goal,{trip,route:a.closest('li')?.id||trip});
+      });
+      document.addEventListener('focusin',ev=>{
+        if(!ev.target.closest('#lead-form')||document.documentElement.dataset.formStarted)return;
+        document.documentElement.dataset.formStarted='1';
+        ym(id,'reachGoal','lead_start',{trip});
       });
       document.addEventListener('club:received',()=>ym(id,'reachGoal','lead_saved',{trip}));
     };
@@ -143,6 +157,10 @@
     const bar=document.createElement('aside');
     bar.style.cssText='position:fixed;z-index:5000;left:8px;bottom:80px;background:#fff;color:#25251e;max-width:min(360px,94vw);padding:16px;box-shadow:0 3px 25px #0002;font:15px/1.45 system-ui';
     bar.textContent='Разрешить Яндекс Метрике собирать статистику посещений этого сайта? ';
+    const policy=document.createElement('a');
+    policy.href=origin+'/privacy.html';policy.textContent='Подробнее';
+    policy.style.cssText='color:inherit;text-decoration:underline';policy.target='_blank';policy.rel='noopener';
+    bar.append(policy,document.createElement('br'));
     for(const [action,label] of [['yes','Разрешить'],['no','Отказаться']]){
       const button=document.createElement('button');button.type='button';button.textContent=label;
       button.style.cssText='background:none;color:inherit;padding:10px;border:0;text-decoration:underline;cursor:pointer;font:inherit';
@@ -151,9 +169,15 @@
     }
     document.body.append(bar);
   }
+  const defaultsApplied = new Promise(resolve=>{
+    if(document.readyState==='complete')resolve();
+    else document.addEventListener('DOMContentLoaded',()=>setTimeout(resolve,0),{once:true});
+  });
   fetch(origin+'/trips.json',{credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer'})
     .then(r=>{if(!r.ok)throw Error('catalog');return r.json()})
-    .then(cfg=>{
+    .then(async cfg=>{
+      // The Nepal landing page installs its static defaults at DOMContentLoaded.
+      if(trip==='kanchenjunga')await defaultsApplied;
       if(cfg.version!==1||cfg.currency!=='EUR'||!/^\d{4}-\d{2}-\d{2}$/.test(cfg.asOf))return;
       const keys={cambodia:['motorcycle','van','single','upgrade'],kohrong:['price','single'],china:['early','standard','single'],kanchenjunga:['early','standard'],tibet:['early','standard','single','flight','soldPrice']};
       for(const [key,required] of Object.entries(keys)){
