@@ -1,0 +1,50 @@
+name: SEO and IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'gory/**'
+      - 'trips.json'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tools/seo_indexnow.py'
+      - '.github/workflows/seo-indexnow.yml'
+  schedule:
+    - cron: '22 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [shunyata-club.ru, tibet2027.ru, kanchenjunga.ru, cambodiamoto.ru, shangrila-trip.ru]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live site, sitemap and canonical
+        id: probe
+        run: python3 tools/seo_indexnow.py probe "${{ matrix.host }}" --output /tmp/indexnow.json
+      - name: Check whether this content was already submitted
+        uses: actions/cache/restore@v4
+        id: submitted
+        with:
+          path: .seo-submitted
+          key: seo-indexnow-v1-${{ matrix.host }}-${{ steps.probe.outputs.fingerprint }}
+      - name: Notify IndexNow
+        if: steps.submitted.outputs.cache-hit != 'true'
+        run: |
+          python3 tools/seo_indexnow.py submit /tmp/indexnow.json
+          mkdir -p .seo-submitted
+          cp /tmp/indexnow.json .seo-submitted/accepted.json
+      - name: Remember accepted submission
+        if: steps.submitted.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .seo-submitted
+          key: seo-indexnow-v1-${{ matrix.host }}-${{ steps.probe.outputs.fingerprint }}
