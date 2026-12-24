@@ -25,7 +25,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 IMG = ROOT / "img"
@@ -37,9 +37,12 @@ months = "января февраля марта апреля мая июня и
 META["updated"] = f"{stamp.day} {months[stamp.month-1]} {stamp.year}"
 TODAY = date.today().isoformat()
 VISIBLE = [t for t in C["tours"] if t["end"] >= TODAY and not t.get("hidden")]
-TOURS = [t for t in VISIBLE if not t.get("closed")]
+TOURS = sorted((t for t in VISIBLE if not t.get("closed")), key=lambda t: t["start"])
 for trip in TOURS:
     trip["offer"] = CATALOG["tours"][trip["id"]]
+    url = urlsplit(trip["url"])
+    if not url.path:
+        trip["url"] = url._replace(path="/").geturl()
 
 
 FONT_FACES = """
@@ -485,12 +488,13 @@ def render_closed(t):
 
 def render_season(src, inline):
     rows = []
-    for i, t in enumerate(sorted(TOURS,key=lambda t:t["start"])):
+    for i, t in enumerate(TOURS):
         p = t["offer"]
         n = p.get("earlyRemaining")
         amount = p.get("price") or p.get("van") or (p["early"] if n else p["standard"])
-        price = f"{amount:,} €".replace(",", " ")
-        if "van" in p or n:
+        symbol = {"EUR": "€", "RUB": "₽"}[p.get("currency", CATALOG["currency"])]
+        price = f"{amount:,} {symbol}".replace(",", " ")
+        if "van" in p or n or p.get("priceFrom"):
             price = "от " + price
         count = p.get("remaining")
         status = ""
@@ -501,7 +505,7 @@ def render_season(src, inline):
         dates = t["dates"].replace(" 2027", "")
         pic = variants(src, t["id"]+"-card", (480,960), "(max-width:939px) 140px, 560px",
             'alt="" loading="lazy" decoding="async" width="960" height="600"',inline,t["id"])
-        rows.append(f"""<li id="{t['id']}" class="t-{t['id']}"><a class="route-link{' is-chosen' if not i else ''}" href="{e(t['url'].rstrip('/'))}/">
+        rows.append(f"""<li id="{t['id']}" class="t-{t['id']}"><a class="route-link{' is-chosen' if not i else ''}" href="{e(t['url'])}">
           <span class="tour-art">{pic}</span>
           <span class="offer-line"><span>{e(dates)}</span><strong data-price>{e(price)}</strong></span>
           <h3>{e(t["display"])}</h3>
@@ -760,7 +764,7 @@ def build(inline_out=None):
     graph = {"@context":"https://schema.org","@graph":[
         {"@type":"Organization","@id":site+"/#club","name":"Клуб путешествий «Шуньята»","url":site+"/","logo":site+"/apple-touch-icon.png"},
         {"@type":"ItemList","name":C["season"]["title"],"itemListElement":[
-            {"@type":"ListItem","position":i,"name":t["display"]+" · "+t["project"],"url":t['url'].rstrip('/')+'/'} for i,t in enumerate(TOURS,1)]}]}
+            {"@type":"ListItem","position":i,"name":t["display"]+" · "+t["project"],"url":t["url"]} for i,t in enumerate(TOURS,1)]}]}
     def head(title, robots=""):
         return f"""<!doctype html>
 <html lang="ru">
@@ -786,7 +790,7 @@ def build(inline_out=None):
 <meta property="og:image:alt" content="{e(C['og']['alt'])}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(graph,ensure_ascii=False)}</script>
-<script defer src="/club-v1.js" data-trip="club"></script>
+<script defer src="/club-v1.js?v=2" data-trip="club"></script>
 {fonts}
 {style}
 </head>

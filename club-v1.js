@@ -38,7 +38,10 @@
       set($('#as-of'), asOf);
       for(const row of all('.season-list li')){
         const p=cfg.tours[row.id]; if(!p)continue;
-        set(row.querySelector('[data-price]'),(early(p)||p.van?'от ':'')+eur(active(p)));
+        const currency=p.currency||cfg.currency, amount=active(p);
+        if(!['EUR','RUB'].includes(currency)||!Number.isSafeInteger(amount)||amount<=0)continue;
+        const prefix=early(p)||p.van||p.priceFrom===true?'от ':'';
+        set(row.querySelector('[data-price]'),prefix+money(amount)+(currency==='RUB'?' ₽':' €'));
         set(row.querySelector('[data-availability]'),notice(p,row.id));
       }
       return;

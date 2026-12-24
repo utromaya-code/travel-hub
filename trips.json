@@ -20,6 +20,9 @@
       "early": 2200, "standard": 2500, "deposit": 1000,
       "earlyRemaining": 1, "remaining": null
     },
+    "vyshe": {
+      "currency": "RUB", "price": 130000, "priceFrom": true, "deposit": 50000, "remaining": null
+    },
     "tibet": {
       "soldPrice": 3900, "early": 4100, "standard": 4500, "deposit": 2000,
       "earlyRemaining": 1, "remaining": null, "flight": 500, "single": 600
